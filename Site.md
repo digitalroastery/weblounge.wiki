@@ -1,0 +1,1 @@
+A Site is one of the basic concepts in Weblounge. Each Weblounge installation can hold multiple Site instances. A Site is basically a OSGi bundle. Every site has its own Content Repository which is holding all the site's Pages and Resources like images, videos or other files.
