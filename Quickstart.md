@@ -76,7 +76,7 @@ Maven will download required dependencies and then start building the Weblounge 
 
 To make sure that Weblounge is started with the right set of parameters, it is recommend to use the start script that can be found in the `bin` directory. There is one for Windows (`start.bat`) and another one for Un*x (`start.sh`). 
 
-    $ bin/startup.sh
+    $> bin/startup.sh
 
 Then watch the console fill with log messages telling you that the various Weblounge services are starting. After a few seconds, you should see a prompt, where you can enter `lb` to see the installed bundles:
 
