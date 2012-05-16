@@ -1,5 +1,3 @@
-## Introduction
-
 Weblounge is based on [Java EE 6.0](http://www.oracle.com/technetwork/java/index.html) and [OSGi](http://www.osgi.org), which means that it will run on any platform with support for a modern Java Runtime and can be deployed to most if not all application containers that are compliant with the [OSGi Enterprise Specification 4.2](http://www.osgi.org/Specifications/HomePage) like [Apache Felix](http://felix.apache.org), [Knopflerfish](http://www.knopflerfish.org) or [Equinox](http://www.eclipse.org/equinox/).
 
 Weblounge comes bundled with Apache Felix 3, but this doesn't mean it can't be intalled in another OSGi container. However, to date there is no proof of concept for such a deployment.
@@ -8,29 +6,34 @@ Weblounge comes bundled with Apache Felix 3, but this doesn't mean it can't be i
 
 ### Java Development Kit 6
 
-In order to run Weblounge, you will need a [Java Development Kit 6.0](http://www.oracle.com/technetwork/java/javaee/downloads/index.html) or later. Make sure you have the jdk running and not only the runtime version (jre). `javac -version` will help you verify this.
+In order to run Weblounge, you will need a [Java Development Kit 6.0](http://www.oracle.com/technetwork/java/javaee/downloads/index.html) or later. Make sure a jdk running and not only a runtime version (jre). `javac -version` will help verify this.
+
+    $> javac -version
+    javac 1.6.0_31
 
 ### Apache Maven 3
 
-Weblounge uses [Apache Maven](http://maven.apache.org) as the build tool, and `mvn -version` should indicate that it is installed and running.
+Weblounge uses [Apache Maven](http://maven.apache.org) as the build tool. Use `mvn -version` should indicate that it is installed and running properly.
+
+    $> mvn -version
+    Apache Maven 3.0.3 (r1075438; 2011-02-28 18:31:09+0100)
 
 ### Weblounge Environment variable
 
 Both building Weblounge from source and running it requires the definition of the environment variable `WEBLOUNGE_HOME`. On Un*x systems, define the following in your shell environment:
 
-`export WEBLOUNGE_HOME=<path to weblounge checkout>`
-
-On Windows, set the environment variable accordingly in the system preferences.
+    $> export WEBLOUNGE_HOME=<path to weblounge checkout>
 
 ## Checkout and build
 
-Using your favorite git client, checkout the code either from the `master` or the `develop` branch. Master contains releases only, while develop represents the current SNAPSHOT releases.
+Using your favorite git client, checkout the code and either switch to the `master` or to the `develop` branch. Master contains releases only, while develop represents the current SNAPSHOT releases.
 
-`$> git checkout git@github.com:entwinemedia/weblounge.git weblounge`
+    $> git clone git@github.com:entwinemedia/weblounge.git weblounge
+    $> git checkout master
 
-Now build the Weblounge modules by running Maven:
+Then build Weblounge by running Maven:
 
-`$> mvn install`
+    $> mvn install
 
 Maven will download required dependencies and then start building the Weblounge artifacts, which will end up in `WEBLOUNGE_HOME/lib/weblounge`. The following output will mark success and indicate that Weblounge is ready.
 
@@ -69,9 +72,9 @@ Maven will download required dependencies and then start building the Weblounge 
 
 ## Startup
 
-To make sure that Weblounge is started with the right set of parameters, it is recommend to use the start script that can be found in the `bin` directory. There is one for Windows (`start.bat`) and another one for Un*x (`start.sh`). Make sure that the script has execute permissions and the the `WEBLOUNGE_HOME` variable is pointing to your Weblounge installation. 
+To make sure that Weblounge is started with the right set of parameters, it is recommend to use the start script that can be found in the `bin` directory. There is one for Windows (`start.bat`) and another one for Un*x (`start.sh`). 
 
-`$ bin/startup.sh`
+    $ bin/startup.sh
 
 Then watch the console fill with log messages telling you that the various Weblounge services are starting. After a few seconds, you should see a prompt, where you can enter `lb` to see the installed bundles:
 
