@@ -19,7 +19,7 @@ The Weblounge project is using [Apache Maven](http://maven.apache.org) as its bu
 
 Maven itself is written in Java and needs some memory fine tuning in order to work properly with larger projects. Simply add a `MAVEN_OPTS` variable to your environment and export it to the shell. Using Un*x and the bash shell, this would look similar to
 
-    export MAVEN_OPTS="-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m"
+    $> export MAVEN_OPTS="-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m"
 
 ## Eclipse Setup
 
@@ -29,7 +29,7 @@ With Eclipse being the development environment of choice for many Java developer
 
 To setup Weblounge for development with Eclipse, navigate to `WEBLOUNGE_HOME` and issues the following command, which will create project files for Eclipse, including javadocs and source attachments for the projects and their referenced libraries:
 
-    mvn eclipse:eclipse -DdownloadSources=true -DdownloadJavadocs=true
+    $> mvn eclipse:eclipse -DdownloadSources=true -DdownloadJavadocs=true
 
 Next, fire up Eclipse, optionally create a new workspace and choose `File -&gt; Import...`, where you need to navigate to `weblounge.trunk` and import all of the modules.
 
@@ -53,7 +53,7 @@ Thanks to its tight integration with Maven, building weblounge is as easy as cal
 
 Change to your local checkout directory (you should see the Maven build file `pom.xml`) and have Maven do the rest:
 
-    mvn install
+    $> mvn install
 
 Typically, these builds take a fair amount of time during the first run since all of the dependencies need to be downloaded to the local maven repository. Once this is done, subsequent builds will run much faster.
 
@@ -93,7 +93,7 @@ Typically, these builds take a fair amount of time during the first run since al
 
 Deploying to the project's maven repository is easy as well. Just make sure you build sources and javadocs as well, so developers can take advantage of your documentation efforts:
 
-    mvn clean javadoc:jar source:jar deploy
+    $> mvn clean javadoc:jar source:jar deploy
 
 ### Performing a release
 
@@ -101,11 +101,11 @@ Switch to `develop` branch.
 
 #### Preparing the release
 
-    mvn release:prepare
+    $> mvn release:prepare
 
 #### Performing the release
 
-    mvn release:perform
+    $> mvn release:perform
 
 #### Merge the release into master
 
