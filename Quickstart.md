@@ -1,6 +1,6 @@
 Weblounge comes bundled with Apache Felix 3, but this doesn't mean it can't be intalled in another OSGi container. The advantage of bundling Weblounge with Apache Felix is that developers and adopters will have Weblounge up and running much quicker, as there is no need to install and configure an OSGi container as part of the default setup.
 
-Getting to a running instance of Weblounge consists of installing preliminary software (Prerequisites), setting up the environment (Weblounge Configuration) and finally checking out and building the Weblounge codebase (Check out and Build).
+Getting to a running instance of Weblounge consists of installing preliminary software (Prerequisites), setting up the environment (Environment Setup) and finally checking out and building the Weblounge codebase (Check out and Build).
 
 ## Prerequisites
 
@@ -18,7 +18,7 @@ Weblounge uses [Apache Maven](http://maven.apache.org) as the build tool. Use `m
     $> mvn -version
     Apache Maven 3.0.3 (r1075438; 2011-02-28 18:31:09+0100)
 
-## Weblounge Configuration
+## Environment Setup
 
 ### Specifying Weblounge Home
 
