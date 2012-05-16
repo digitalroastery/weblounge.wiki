@@ -1,7 +1,30 @@
-This is the end user documentation of Weblounge.
+Welcome to Weblounge, the multilingual, template-based web content management system. Weblounge is designed for small to medium enterprises that are looking for a modern system that is easy to use for their staff members or clients and at the same time provides rich possibilities and a powerful architecture to support extension and integration needs.
 
-## Starting points
-* Install
-* Architecture
-* Concepts
+## Specification
 
+Weblounge is built ontop of the [OSGi](http://www.osgi.org) platform and hence ships as a well-architected package of modularized, service oriented components.
+
+Following is a brief overview over what Weblounge provides:
+
+* Truly multilingual
+* Template based, guarantees for a consistent look & feel
+* Easy to use, web 2.0 user experience
+* Service oriented and modular architecture
+* Based on Java 2 Enterprise Edition 6.0
+* Countless integration options
+
+## Roadmap
+
+The [roadmap](Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
+
+After having pushed Weblounge 3.0 <b>out the door by the end of 2011</b>, further progress on the project can easily be tracked by looking at the commit messages and tickets. The following list defines the overarching goals of the upcoming 3.1 release:
+
+* **Easy to use, yet powerful user experience** Being the successor to an earlier incarnation of Weblounge, there is enough knowledge around that will guide us in designing and implementing the user interface that is best suited for our day-to-day work with Weblounge.
+
+## License
+
+Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+
+**Free as in...**
+
+This means that you can look at the code, add missing functionality or correct any bugs that might have made it past QA. The only thing that the license asks for is that you contribute back the changes and improvements that you made to the codebase. Without any doubt will you be able to profit from others doing so as well. Think twice before building your business ontop of free and open software and at the same time keeping added value to yourself: it will result in your own code base becoming either unmaintained or forked, none of which will be of any value to you.
