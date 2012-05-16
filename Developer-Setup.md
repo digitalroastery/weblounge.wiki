@@ -1,28 +1,4 @@
-## Prerequisites
-
-First of all, make sure you followed the <tt>Quickstart</tt> guide. In order to build and run Weblounge locally, you will need (in addition to what the quickstart suggests) the following pieces of software preinstalled on your system:
-
-### Java Development Kit 6
-
-In order to run Weblounge, you will need a [Java Development Kit 6.0](http://www.oracle.com/technetwork/java/javaee/downloads/index.html) or later. Make sure a jdk running and not only a runtime version (jre). `javac -version` will help verify this.
-
-    $> javac -version
-    javac 1.6.0_31
-
-### Apache Maven 3
-
-Weblounge uses [Apache Maven](http://maven.apache.org) as the build tool. Use `mvn -version` should indicate that it is installed and running properly.
-
-    $> mvn -version
-    Apache Maven 3.0.3 (r1075438; 2011-02-28 18:31:09+0100)
-
-### Weblounge Environment variable
-
-Both building Weblounge from source and running it requires the definition of the environment variable `WEBLOUNGE_HOME`. On Un*x systems, define the following in your shell environment:
-
-    $> export WEBLOUNGE_HOME=<path to weblounge checkout>
-
-This guide will assume that you are using Eclipse as your IDE, but any other development tool is fine as well. Please feel free to add setup instructions for other development environments to the FAQ section.
+First of all, make sure you followed the [Quickstart](Quickstart) guide. To start development with Weblounge, the toolchain needs to be set up properly including Git (Git Setup), Maven (Maven Setup) and Eclipse (Eclipse Setup).
 
 ## Git Setup
 
@@ -35,7 +11,9 @@ Using your favorite git client, checkout the code and either switch to the `mast
 
 ### Repository layout
 
-### Maven Setup
+TODO
+
+## Maven Setup
 
 The Weblounge project is using [Apache Maven](http://maven.apache.org) as its build tool and follows the proposed directory layout. Using Maven, it becomes an easy task to import the project into the development environment of your choice, to test the software or to create releases.
 
@@ -43,11 +21,11 @@ Maven itself is written in Java and needs some memory fine tuning in order to wo
 
     export MAVEN_OPTS="-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m"
 
-### Eclipse Setup
+## Eclipse Setup
 
 With Eclipse being the development environment of choice for many Java developers, it comes as no surprise that there is a lot of support when it comes to integrating the IDE into a developer's daily work. This is especially true for the build tool Maven.
 
-#### Importing projects
+### Importing projects
 
 To setup Weblounge for development with Eclipse, navigate to `WEBLOUNGE_HOME` and issues the following command, which will create project files for Eclipse, including javadocs and source attachments for the projects and their referenced libraries:
 
@@ -55,13 +33,13 @@ To setup Weblounge for development with Eclipse, navigate to `WEBLOUNGE_HOME` an
 
 Next, fire up Eclipse, optionally create a new workspace and choose `File -&gt; Import...`, where you need to navigate to `weblounge.trunk` and import all of the modules.
 
-#### Maven Eclipse Plugin
+### Maven Eclipse Plugin
 
 The full integration between Eclipse and Maven can be achieved by activating the [Eclipse Maven Plugin](http://maven.apache.org/eclipse-plugin.html). If you are using a recent release of Eclipse, the plugin can easily be installed by choosing `Help -&gt; Install new Software...`.
 
 Right click on the imported projects and choose `Maven -&gt; Enable Dependency Management`. From now on, when you update code in one project, the changes will automatically be picked up by depending projects without the need to do a `mvn install` from the commandline.
 
-#### Install coding styles and templates
+### Install coding styles and templates
 
 In order to achieve a project-wide, consistent look of the code, which is key to a low barrier of entry for new developers, Weblounge comes with a predefined set of templates and styles for Eclipse that can easily be imported.  In the Eclipse preferences navigate to the Java `Code Style` page. In each of the sections `Code templates`, `Formatter` and `Organize imports` you will find an `Import...` button.
 
