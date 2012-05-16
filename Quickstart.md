@@ -1,6 +1,6 @@
-Weblounge is based on [Java EE 6.0](http://www.oracle.com/technetwork/java/index.html) and [OSGi](http://www.osgi.org), which means that it will run on any platform with support for a modern Java Runtime and can be deployed to most if not all application containers that are compliant with the [OSGi Enterprise Specification 4.2](http://www.osgi.org/Specifications/HomePage) like [Apache Felix](http://felix.apache.org), [Knopflerfish](http://www.knopflerfish.org) or [Equinox](http://www.eclipse.org/equinox/).
+Weblounge comes bundled with Apache Felix 3, but this doesn't mean it can't be intalled in another OSGi container. The advantage of bundling Weblounge with Apache Felix is that developers and adopters will have Weblounge up and running much quicker, as there is no need to install and configure an OSGi container as part of the default setup.
 
-Weblounge comes bundled with Apache Felix 3, but this doesn't mean it can't be intalled in another OSGi container. However, to date there is no proof of concept for such a deployment.
+Getting to a running instance of Weblounge consists of installing preliminary software (Prerequisites), setting up the environment (Weblounge Configuration) and finally checking out and building the Weblounge codebase (Check out and Build).
 
 ## Prerequisites
 
@@ -18,13 +18,15 @@ Weblounge uses [Apache Maven](http://maven.apache.org) as the build tool. Use `m
     $> mvn -version
     Apache Maven 3.0.3 (r1075438; 2011-02-28 18:31:09+0100)
 
-### Weblounge Environment variable
+## Weblounge Configuration
+
+### Specifying Weblounge Home
 
 Both building Weblounge from source and running it requires the definition of the environment variable `WEBLOUNGE_HOME`. On Un*x systems, define the following in your shell environment:
 
     $> export WEBLOUNGE_HOME=<path to weblounge checkout>
 
-## Checkout and build
+## Checkout and Build
 
 Using your favorite git client, checkout the code and either switch to the `master` or to the `develop` branch. Master contains releases only, while develop represents the current SNAPSHOT releases.
 
