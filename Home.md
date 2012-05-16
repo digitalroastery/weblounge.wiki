@@ -2,7 +2,7 @@ Welcome to Weblounge, the multilingual, template-based web content management sy
 
 ## Specification
 
-Weblounge is built ontop of the [OSGi](http://www.osgi.org) platform and hence ships as a well-architected package of modularized, service oriented components.
+Weblounge is built ontop of the [OSGi](http://www.osgi.org) platform and hence ships as a well-architected package of modularized, service oriented components. It is based on [Java EE 6](http://www.oracle.com/technetwork/java/javaee/overview/index.html), which means that it will not only run on many platforms but is also type safe, written for the server side and can be deployed to most if not all container that are compliant with the [OSGi specification 4.2](http://www.osgi.org/Release4) like [Apache Felix](http://felix.apache.org), [Knopflerfish](http://www.knopflerfish.org/) or [Equinox](http://www.eclipse.org/equinox/).
 
 Following is a brief overview over what Weblounge provides:
 
