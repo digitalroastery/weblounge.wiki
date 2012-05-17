@@ -1,7 +1,5 @@
 # Credits
 
-## Who we Are
-
 The Weblounge Project operates on a meritocracy: the more you do, the more responsibility you will obtain. This page lists all of the people who have gone the extra mile and are Committers or members of the Project Management Committee. If you would like to get involved, the first step is to join the [mailing lists](Communication#mailinglists).
 
 ## <a id="pcm"></a>Project Management Committee
