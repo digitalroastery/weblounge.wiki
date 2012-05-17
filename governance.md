@@ -1,4 +1,5 @@
 # Weblounge Development Process
+
 Having had the chance to work on open source software projects for some time now, it becomes obvious that the success of a project is heavily based on the project governance model and wether the implied processes are respected and thouroughly implemented by the community.
 
 The governance model chosen for Weblounge is directly derived from the model used by the [Apache Software Foundation](http://www.apache.org). There, it has been implemented dozens of times, leading to many successful open source projects with healthy communities.
