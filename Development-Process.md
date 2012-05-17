@@ -1,4 +1,4 @@
-# Weblounge Development Process
+# Development Process
 
 Having had the chance to work on open source software projects for some time now, it becomes obvious that the success of a project is heavily based on the project governance model and wether the implied processes are respected and thouroughly implemented by the community.
 
