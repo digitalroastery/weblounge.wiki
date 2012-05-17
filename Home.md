@@ -28,7 +28,7 @@ To become involved as a developer, the documents around development setup and pr
 ## Roadmap
 After having pushed **Weblounge 3.0** out the door by the end of 2011, with a couple of minor releases following, further progress on the project can easily be tracked by looking at the commit messages and [tickets](issues). Visit the [roadmap](wiki/Roadmap) document to find a list of goals for the upcoming 3.1 release, scheduled around October 2012.
 
-The latest release of Weblounge can be found on the `master` branch of the [git repository](http://github.com/entwinemedia/weblounge), whereas the latest, cutting edge version will be available on the `develop` branch.
+The latest release of Weblounge (currently 3.0.2) can be found on the `master` branch of the [git repository](http://github.com/entwinemedia/weblounge), whereas the latest, cutting edge version will be available on the `develop` branch.
 
 ## License
 Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
