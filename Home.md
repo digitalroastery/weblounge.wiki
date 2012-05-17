@@ -1,7 +1,6 @@
 Welcome to Weblounge, the multilingual, template-based web content management system. Weblounge is designed for small to medium enterprises that are looking for a modern system that is easy to use for their staff members or clients and at the same time provides rich possibilities and a powerful architecture to support extension and integration needs.
 
 ## Specification
-
 Weblounge is built ontop of the [OSGi](http://www.osgi.org) platform and hence ships as a well-architected package of modularized, service oriented components. It is based on [Java EE 6](http://www.oracle.com/technetwork/java/javaee/overview/index.html), which means that it will not only run on many platforms but is also type safe, written for the server side and can be deployed to most if not all container that are compliant with the [OSGi specification 4.2](http://www.osgi.org/Release4) like [Apache Felix](http://felix.apache.org), [Knopflerfish](http://www.knopflerfish.org/) or [Equinox](http://www.eclipse.org/equinox/).
 
 Following is a brief overview over what Weblounge provides:
@@ -14,7 +13,6 @@ Following is a brief overview over what Weblounge provides:
 * Countless integration options
 
 ## Roadmap
-
 The [roadmap](Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
 
 After having pushed Weblounge 3.0 <b>out the door by the end of 2011</b>, further progress on the project can easily be tracked by looking at the commit messages and tickets. The following list defines the overarching goals of the upcoming 3.1 release:
@@ -22,7 +20,6 @@ After having pushed Weblounge 3.0 <b>out the door by the end of 2011</b>, furthe
 * **Easy to use, yet powerful user experience** Being the successor to an earlier incarnation of Weblounge, there is enough knowledge around that will guide us in designing and implementing the user interface that is best suited for our day-to-day work with Weblounge.
 
 ## License
-
 Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
 **Free as in...**
