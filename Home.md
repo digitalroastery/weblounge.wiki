@@ -12,6 +12,19 @@ Following is a brief overview over what Weblounge provides:
 * Based on Java 2 Enterprise Edition 6.0
 * Countless integration options
 
+## Getting Started
+In case you just want to give Weblounge a try, both the quickstart section as well as the extensive manual will take you down the right path-
+
+* [Quickstart Guide](Quickstart)
+* [Manual](Complete Manual)
+
+To become involved as a developer, the documents around development setup and practices, project communication and governance might be good starting points.
+
+* [Developer Setup](Developer-Setup)
+* [Development Practices](Development-Practices)
+* [Communication](Communication)
+* [Governance](Governance)
+
 ## Roadmap
 The [roadmap](Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
 
