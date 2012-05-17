@@ -16,7 +16,7 @@ The following mailing lists have been set up at [lists.digitalcafe.ch](http://li
 
 * **[mailto:weblounge-talk@digitalcafe.ch](weblounge-talk@digitalcafe.ch)** The list is intended for users of the project and is intended to serve as a meeting point between users and developers, giving them the possiblity to exchange ideas and concepts around the current product as well as future enhancements. Ideally, the list is supervised by a few technically savvy people that can act as firstlevel support. The list is open for subscription to anyone.
 
-* **[mailto:weblounge-committers@digitalcafe.ch](weblounge-committers@digitalcafe.ch)** As described in [governance](Roles and Reponsibilities), committers have the right to vote on a contributor being nominated to becoming a commiter. The committers list serves the project committers to coordinate about commit practices and votes on new committers. This list is private, committers are automatically being subscribed.
+* **[mailto:weblounge-committers@digitalcafe.ch](weblounge-committers@digitalcafe.ch)** As described in [governance](Governance#roles), committers have the right to vote on a contributor being nominated to becoming a commiter. The committers list serves the project committers to coordinate about commit practices and votes on new committers. This list is private, committers are automatically being subscribed.
 
 * **[mailto:weblounge-pmc@digitalcafe.ch](weblounge-pmc@digitalcafe.ch)** The project management committee list serves the members of the committee to exchange ideas and strategies around project management. It will also be used to conduct votes on nominated committee members. This list is private, members of the project management committee are automatically being subscribed.
 
