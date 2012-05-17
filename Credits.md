@@ -26,9 +26,7 @@ Basil is working on Weblounge mainly as part of his engagement at the [swiss uni
 Lukas is a software developer , working at [Entwine](http://www.entwinemedia.com). He did most of the work on the JavaScript portion of the Weblounge Editor, but also contributed in the backend.
 
 #### Tobias Wunden
-Tobias is a software architect and developer, working at [Entwine](http://www.entwinemedia.com). He started the project in 2001 and is the main project developer.
-
-Follow Tobias' activity on [Twitter](http://twitter.com/#!/twunden) or his [blog](http://www.anteportas.ch).
+Tobias is a software architect and developer, working at [Entwine](http://www.entwinemedia.com). He started the project in 2001 and since then has been the main project developer. Follow Tobias' activity on [Twitter](http://twitter.com/#!/twunden) or his [blog](http://www.anteportas.ch).
 
 ### Emeritus Commiters
 
