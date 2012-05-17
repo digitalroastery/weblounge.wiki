@@ -15,18 +15,18 @@ Following is a brief overview over what Weblounge provides:
 ## Getting Started
 In case you just want to give Weblounge a try, both the quickstart section as well as the extensive manual will take you down the right path.
 
-* [Quickstart Guide](Quickstart)
-* [Complete Manual](Manual)
+* [Quickstart Guide](wiki/Quickstart)
+* [Complete Manual](wiki/Manual)
 
 To become involved as a developer, the documents around development setup and practices, project communication and governance might be good starting points.
 
-* [Developer Setup](Developer-Setup)
-* [Development Practices](Development-Practices)
-* [Communication](Communication)
-* [Governance](Governance)
+* [Developer Setup](wiki/Developer-Setup)
+* [Development Practices](wiki/Development-Practices)
+* [Communication](wiki/Communication)
+* [Governance](wiki/Governance)
 
 ## Roadmap
-The [roadmap](Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
+The [roadmap](wiki/Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
 
 After having pushed Weblounge 3.0 <b>out the door by the end of 2011</b>, further progress on the project can easily be tracked by looking at the commit messages and tickets. The following list defines the overarching goals of the upcoming 3.1 release:
 
