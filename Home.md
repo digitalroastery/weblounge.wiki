@@ -26,11 +26,7 @@ To become involved as a developer, the documents around development setup and pr
 * [Governance](wiki/Governance)
 
 ## Roadmap
-The [roadmap](wiki/Roadmap) is not yet fully defined. This is due to the fact that right now, only a very small number of developers are working on the project, and it's not clear yet as to where and when resources will be available.
-
-After having pushed Weblounge 3.0 <b>out the door by the end of 2011</b>, further progress on the project can easily be tracked by looking at the commit messages and tickets. The following list defines the overarching goals of the upcoming 3.1 release:
-
-* **Easy to use, yet powerful user experience** Being the successor to an earlier incarnation of Weblounge, there is enough knowledge around that will guide us in designing and implementing the user interface that is best suited for our day-to-day work with Weblounge.
+After having pushed Weblounge 3.0 **out the door by the end of 2011**, further progress on the project can easily be tracked by looking at the commit messages and tickets. Visit [roadmap](wiki/Roadmap) to find a list of goals for the upcoming 3.1 release, scheduled around October 2012.
 
 ## License
 Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
