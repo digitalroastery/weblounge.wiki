@@ -13,7 +13,7 @@ A site is a domain that is deployed within a Weblounge instance. It is associate
    * Page layouts
    * Site options
 
-as well as a set of [modules](modules) that add functionality in terms of actions, jobs, composeables and image styles.
+as well as a set of [modules](Module) that add functionality in terms of actions, jobs, composeables and image styles.
 
 ## Identifier
 
@@ -118,7 +118,7 @@ Page templates define the set of templates that are available to site editors. E
     </template>
   </templates>
 
-When a template is marked as being `composeable`, it will show up in the editors user interface and can be selected as the template for a new page (default). Switching this value to `false` will hide it, but still make it available to other parts of the system, such as [actions](actions) or [jobs](Job).
+When a template is marked as being `composeable`, it will show up in the editors user interface and can be selected as the template for a new page (default). Switching this value to `false` will hide it, but still make it available to other parts of the system, such as [actions](Action) or [jobs](Job).
   
 The `<renderer>` can either be specified as full urls or relative to the site root directory. In this case, the path needs to be started with `${site.root}`.
 
