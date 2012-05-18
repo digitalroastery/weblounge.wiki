@@ -50,3 +50,17 @@ To clear the cache for site `swissunihockey.ch`, simply refer to the id that is 
 
 	weblounge> cache 2 clear
 	weblounge> 02:47:55  INFO (CacheServiceImpl:420) Cache 'www' cleared
+
+### Enable the cache
+
+In order to enable the cache for a given site, use the site id and `enable` as the cache command:
+
+	weblounge> cache 2 enable
+
+### Disable the cache
+
+In order to disable the cache for a given site, use the site id and `enable` as the cache command:
+
+	weblounge> cache 2 disable
+
+This will also clear the existing cache, which means that if the cache is enabled later on, the old cache entries are no longer available.
