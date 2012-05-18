@@ -30,7 +30,7 @@
 
 ### Actions
 
-* Introduction to Actions
+* [Introduction to Actions](Introduction to Actions)
 * Creating an action
 * Including styles and scripts
 * Caching considerations
