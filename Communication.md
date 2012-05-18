@@ -21,4 +21,4 @@ The following mailing lists have been set up at [Google groups](http://groups.go
 * **[mailto:weblounge-pmc@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-pmc)** The project management committee list serves the members of the committee to exchange ideas and strategies around project management. It will also be used to conduct votes on nominated committee members. This list is private, members of the project management committee are automatically being subscribed.
 
 ## Internet Relay Chat (IRC)
-An internet relay chat channel `#weblounge` has been installed on `irc.freenode.net`. This channel is intended to serve developers on a day-to-day basis for quick and latency-free communication. However, it is important to note that **no decisions** of relevance to the project should be made on irc.
+An internet relay chat channel `#weblounge` has been installed on [irc.freenode.net](http://freenode.net). This channel is intended to serve developers on a day-to-day basis for quick and latency-free communication. However, it is important to note that **no decisions** of relevance to the project should be made on irc.
