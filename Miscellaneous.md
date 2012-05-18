@@ -3,7 +3,7 @@
 ### Internationlization
 
 * Providing internationalized templates and content
-* Connecting with MyGengo 
+* [Connecting a site to MyGengo](MyGengo)
 
 ### Tag library
 * Content
