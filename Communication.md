@@ -8,13 +8,13 @@ We ask that you do not ask developers for support over private channels. Most de
 The benefit of using mailing lists over private communication is that it is a shared resource where others can also learn from previous questions and answers, so as a community we can all grow together.
  
 ## Mailing Lists
-The following mailing lists have been set up at [lists.digitalcafe.ch](http://lists.digitalcafe.ch):
+The following mailing lists have been set up at [Google groups](http://groups.google.com):
 
-* **[mailto:weblounge-announce@digitalcafe.ch](weblounge-announce@digitalcafe.ch)** Product announcements as well as project-related, important messages are being sent to this list. The list is open for subscriptioin to anyone.
+* **[mailto:weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)** Product announcements as well as project-related, important messages are being sent to this list. The list is open for subscriptioin to anyone.
 
-* **[mailto:weblounge-dev@digitalcafe.ch](weblounge-developers@digitalcafe.ch)** List used by project contributors and committers (aka developers) for their day-to-day work. It serves the process of decision making as well as keeping all developers on the same page with regard to technology and developments in all areas of the project. The list is open for subscriptioin to anyone.
+* **[mailto:weblounge-dev@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-dev)** List used by project contributors and committers (aka developers) for their day-to-day work. It serves the process of decision making as well as keeping all developers on the same page with regard to technology and developments in all areas of the project. The list is open for subscriptioin to anyone.
 
-* **[mailto:weblounge-talk@digitalcafe.ch](weblounge-talk@digitalcafe.ch)** The list is intended for users of the project and is intended to serve as a meeting point between users and developers, giving them the possiblity to exchange ideas and concepts around the current product as well as future enhancements. Ideally, the list is supervised by a few technically savvy people that can act as firstlevel support. The list is open for subscription to anyone.
+* **[mailto:weblounge-users@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-users)** The list is intended for users of the project and is intended to serve as a meeting point between users and developers, giving them the possiblity to exchange ideas and concepts around the current product as well as future enhancements. Ideally, the list is supervised by a few technically savvy people that can act as firstlevel support. The list is open for subscription to anyone.
 
 * **[mailto:weblounge-committers@digitalcafe.ch](weblounge-committers@digitalcafe.ch)** As described in [governance](Governance#roles), committers have the right to vote on a contributor being nominated to becoming a commiter. The committers list serves the project committers to coordinate about commit practices and votes on new committers. This list is private, committers are automatically being subscribed.
 
