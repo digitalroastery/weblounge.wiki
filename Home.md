@@ -13,12 +13,14 @@ Following is a brief overview over what Weblounge provides:
 * Countless integration options
 
 ## Getting Started
-In case you just want to give Weblounge a try, both the quickstart section as well as the extensive manual will take you down the right path.
+In case you just want to give Weblounge a try, both the quickstart section as well as the other guides will take you down the right path.
 
 * [Quickstart Guide](wiki/Quickstart)
 * [Installation Guide](wiki/Installation Guide)
+* [Configuration Guide](wiki/Configuration Guide)
 * [Operations Guide](wiki/Operations Guide)
-* [Complete Manual](wiki/Manual)
+* [Site Authoring](wiki/Site Authoring)
+* [Miscellaneous](wiki/Miscellaneous)
 
 To become involved as a developer, the documents around development setup and practices, project communication and governance might be good starting points.
 
