@@ -2,7 +2,8 @@
 
 * Introduction to sites
 * Creating a site
-* Understanding the site bundle structure
+* [Understanding the site bundle structure](Site Bundle Structure)
+* [Site descriptor](Site Descriptor)
 * Site to url mapping
 
 ### Templates
