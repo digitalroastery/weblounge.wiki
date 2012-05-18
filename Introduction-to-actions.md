@@ -27,18 +27,18 @@ HTML actions take over the task of adding pieces of content to the various areas
 
 The content of composes can either come from a stored page, an action or a mixture of the two. One of these composers is usually marked as the main content areas on the page and is called the "stage". Inside a composers, Weblounge uses elements called *pagelet* to render pieces of data such as titles, paragraphs, images as well as more complex content.
 
-By either implementing the `HTMLAction` interface or extending the base class `HTMLActionSupport`, action developers are provided with a specialized set of callbacks that allows them to easily add content to the various areas of an HTML page. See [HTML Actions](HTML Actions) for details on how to implement an HTML action.
+By either implementing the `HTMLAction` interface or extending the base class `HTMLActionSupport`, action developers are provided with a specialized set of callbacks that allows them to easily add content to the various areas of an HTML page. See [HTML Actions](HTML Action) for details on how to implement an HTML action.
 
 <a name="xmlaction"></a>
 # XML Action
 
 By either implementing the `HTMLAction` interface or extending the base class `XMLActionSupport`, action developers are provided with a specialized set of callbacks and utility functions that allows them to easily create XML documents and send them to the client. 
 
-See [XML Actions](XML Actions) for details on how to implement an XML action.
+See [XML Actions](XML Action) for details on how to implement an XML action.
 
 <a name="jsonaction"></a>
 # JSON Action
 
 By either implementing the `JSONAction` interface or extending the base class `JSONActionSupport`, action developers are provided with a specialized set of callbacks and utility functions that allows them to easily create JSON documents and send them to the client. 
 
-See [JSON Actions](JSON Actions) for details on how to implement an JSON action.
+See [JSON Actions](JSON Action) for details on how to implement an JSON action.
