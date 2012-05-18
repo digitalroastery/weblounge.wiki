@@ -139,4 +139,4 @@ The following example skips the pagelet if the current user's login starts with 
 
 ## Examples
 
-A working example of an HTMLAction can be found in the test site module `weblounge-test` or in the [git repository](http://github.com/entwinemedia/weblounge/), class [GreeterAction](http://github.com/entwinemedia/weblounge/blob/master/modules/weblounge-test/src/main/java/ch/entwine/weblounge/test/site/GreeterHTMLAction.java).
+A working example of an HTMLAction can be found in the test site module `weblounge-test` or in the [git repository](http://github.com/entwinemedia/weblounge/), class [GreeterHTMLAction](http://github.com/entwinemedia/weblounge/blob/master/modules/weblounge-test/src/main/java/ch/entwine/weblounge/test/site/GreeterHTMLAction.java).
