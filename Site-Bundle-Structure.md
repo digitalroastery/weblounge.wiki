@@ -6,7 +6,7 @@ Weblounge imposes naming conventions when it comes to creating a site folder. In
 
 ### site.xml
 
-The site descriptor *must* be named `site.xml`, otherwhise the site will not be recognized by weblounge and therefore not be loaded. Please refer to the [site descriptor](#descriptor) section of this document to learn what the site descriptor looks like.
+The site descriptor *must* be named `site.xml`, otherwhise the site will not be recognized by weblounge and therefore not be loaded. Please refer to the [site descriptor](Site Descriptor) section of this document to learn what the site descriptor looks like.
 
 ### i18n
 
