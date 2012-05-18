@@ -2,15 +2,6 @@
 
 The Weblounge Project operates on a meritocracy: the more you do, the more responsibility you will obtain. This page lists all of the people who have gone the extra mile and are Committers or members of the Project Management Committee. If you would like to get involved, the first step is to join the [mailing lists](Communication#mailinglists).
 
-## <a id="pcm"></a>Project Management Committee
-
-### Tobias Wunden
-Tobias is a software architect and developer, working at [Entwine](http://www.entwinemedia.com). He started the project in 2001 and is the main project developer.
-
-## <a id="advisors"></a>Project Advisors
-
-_No project advisors as of today_
-
 ## <a id="committers"></a>Project Committers and Contributors
 
 The following people have contributed to Weblounge by writing code and/or supplying patches and documentation (in alphabetical order):
@@ -30,3 +21,13 @@ Tobias is a software architect and developer, working at [Entwine](http://www.en
 
 #### Daniel Steiner
 Daniel is a software architect and developer, working at [Zühlke](http://www.zuehlke.com), Switzerland. He contributed in a large number of key areas including request handling, caching and data structures.
+
+
+## <a id="pcm"></a>Project Management Committee
+
+### Tobias Wunden
+Tobias is a software architect and developer, working at [Entwine](http://www.entwinemedia.com). He started the project in 2001 and is the main project developer.
+
+## <a id="advisors"></a>Project Advisors
+
+_No project advisors as of today_
