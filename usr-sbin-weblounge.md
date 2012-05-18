@@ -1,79 +1,69 @@
-	# Service-specific configuration for the Weblounge web content management system.
-	#
-	# This file will be sourced by the Weblounge SysV init script after the
-	# global configuration file /etc/weblounge/weblounge.conf, thus allowing values
-	# to be overridden in a per-service manner.
-	#
-	# The first section below describes the general setup with a focus on
-	# directory structures and runtime options that are being passed to the
-	# java virtual machine (jvm).
-	#
-	# The second part configures the jvm itself and adds options for memory,
-	# debugging and some other options.
-	#
-	# 2011/08/10  Tobias Wunden <tobias@entwinemedia.com>
+	#!/bin/bash
 
-	#
-	# Weblounge configuration
-	#
+	if [ -r /usr/share/java-utils/java-functions ]; then
+	  . /usr/share/java-utils/java-functions
+	else
+	  echo "Can't read Java functions library /usr/share/java-utils/java-functions, aborting"
+	  exit 1
+	fi
 
-	# What user should run Weblounge
-	WEBLOUNGE_USER="weblounge"
+	# Include the weblounge specific binaries
+	export PATH=$PATH:$WEBLOUNGE_LIB_DIR/libexec
 
-	# What user should run Weblounge
-	WEBLOUNGE_GROUP="weblounge"
+	set_javacmd
 
-	# Where Weblounge is located
-	WEBLOUNGE_HOME="/usr/share/weblounge"
+	# CLASSPATH munging
+	if [ -n "$JSSE_HOME" ]; then
+	  CLASSPATH="${CLASSPATH}:$(build-classpath jcert jnet jsse 2>/dev/null)"
+	fi
+	CLASSPATH="${CLASSPATH}:${WEBLOUNGE_HOME}/bin/felix.jar"
 
-	# Configuration files for Weblounge
-	WEBLOUNGE_CONF_DIR="/etc/weblounge"
-
-	# Directory for the Weblounge jars.
-	WEBLOUNGE_LIB_DIR="$WEBLOUNGE_HOME/lib"
-
-	# Work directory
-	WEBLOUNGE_DATA_DIR=/var/weblounge
-
-	# Weblounge temporary files go here
-	WEBLOUNGE_TEMP_DIR="/var/tmp/weblounge"
-
-	# Weblounge cache files go here
-	WEBLOUNGE_CACHE_DIR="/var/cache/weblounge"
-
-	# Where to put Weblounge's log files
-	WEBLOUNGE_LOG_DIR="/var/log/weblounge"
-
-	# Runtime options for Weblounge (provided as -D<option>=<value>)
-	WEBLOUNGE_OPTS="-Dweblounge.home=$WEBLOUNGE_HOME"
-
-	# Directory for Weblounge files.
-	WEBLOUNGE_DATA_DIR=/var/lib/weblounge
-
-	# Directory for the site bundles.
-	WEBLOUNGE_SITES_DIR="$WEBLOUNGE_DATA_DIR/sites"
-
-	# Directory where the data for the sites resides.
-	WEBLOUNGE_SITESDATA_DIR="$WEBLOUNGE_DATA_DIR/sites-data"
-
-	#
-	# Java virtual machine configuration
-	#
-
-	# JVM Memory configuration parameter
-	JVM_MEMORY_OPTS="-Xmx1024m -XX:MaxPermSize=256m"
-
-	# Options to pass to the JVM to enable debugging
-	JVM_DEBUG_OPTS="-Xdebug -ea:ch -Xrunjdwp:transport=dt_socket,address=8000,server=y,suspend=n"
-
-	# Options for the advanced windowing toolkit
-	JVM_AWT_OPTS="-Djava.awt.headless=true"
-
-	# Set the vm encoding
-	JVM_ENCODING_OPTS="-Dfile.encoding=utf-8"
-
-	# Options for the YourKit profiler
-	#JVM_PROFILING_OPTS="-agentpath:/usr/share/weblounge/lib/libexec/yourkit/linux-x86-64/libyjpagent.so"
-
-	# Options for remote monitoring
-	JVM_MONITORING_OPTS="-Dcom.sun.management.jmxremote.port=9001 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false"
+	if [ "$1" = "start" ]; then
+	  if [ -d $WEBLOUNGE_CACHE_DIR ]; then
+	    rm -rf $WEBLOUNGE_CACHE_DIR/*
+	  fi
+	  ${JAVACMD} \
+	    $JVM_OPTS \
+	    $JVM_MEMORY_OPTS \
+	    $JVM_DEBUG_OPTS \
+	    $JVM_AWT_OPTS \
+	    $JVM_ENCODING_OPTS \
+	    $JVM_PROFILING_OPTS \
+	    $JVM_MONITORING_OPTS \
+	    $WEBLOUNGE_OPTS \
+	    -classpath "$CLASSPATH" \
+	    -Dfelix.fileinstall.dir="$WEBLOUNGE_CONF_DIR/load" \
+	    -Dfelix.config.properties="file:$WEBLOUNGE_CONF_DIR/config.properties" \
+	    -Dfelix.system.properties="file:$WEBLOUNGE_CONF_DIR/system.properties" \
+	    -Dbundles.configuration.location="$WEBLOUNGE_CONF_DIR" \
+	    -Dgosh.args=--nointeractive \
+	    -Dorg.ops4j.pax.logging.DefaultServiceLog.level=WARN \
+	    -Dweblounge.logdir="$WEBLOUNGE_LOG_DIR" \
+	    -Dweblounge.datadir="$WEBLOUNGE_DATA_DIR" \
+	    -Dweblounge.sitesdir="$WEBLOUNGE_SITES_DIR" \
+	    -Dweblounge.sitesdatadir="$WEBLOUNGE_SITESDATA_DIR" \
+	    -Dweblounge.libdir="$WEBLOUNGE_LIB_DIR" \
+	    -Djava.io.tmpdir="$WEBLOUNGE_TEMP_DIR" \
+	    -jar $WEBLOUNGE_HOME/bin/felix.jar "$WEBLOUNGE_CACHE_DIR/bundle-cache" \
+	    2>&1 >> /dev/null &
+	    if [ ! -z "$WEBLOUNGE_PID_FILE" ]; then
+	      echo $! > "$WEBLOUNGE_PID_FILE"
+	    fi
+	elif [ "$1" = "stop" ]; then
+	    if [ -z "$WEBLOUNGE_PID_FILE" ]; then
+	      echo "WEBLOUNGE_PID_FILE is undefined"
+	      exit 1
+	    elif [ ! -f "$WEBLOUNGE_PID_FILE" ]; then
+	      echo "$WEBLOUNGE_PID_FILE does not exist"
+	      exit 1
+	    fi    
+	    read pid < "$WEBLOUNGE_PID_FILE"
+	    if [ -z "$pid" ]; then
+	      echo "Weblounge pid file $WEBLOUNGE_PID_FILE is empty"
+	      exit 1
+	    fi
+	    kill $pid
+	else
+	  echo "Usage: $0 {start|stop}"
+	  exit 1
+	fi
