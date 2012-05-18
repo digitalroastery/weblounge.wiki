@@ -1,12 +1,5 @@
 # Manual
 
-## Operations Guide
-
-* Starting and Stopping Weblounge
-* Management consoles
-* Logging
-* Monitoring
-
 ## Site Authoring
 
 * Introduction to sites
