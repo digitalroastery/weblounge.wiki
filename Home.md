@@ -12,7 +12,7 @@ Following is a brief overview over what Weblounge provides:
 * Based on Java 2 Enterprise Edition 6.0
 * Countless integration options
 
-## Getting Started
+## Documentation
 In case you just want to give Weblounge a try, both the quickstart section as well as the other guides will take you down the right path.
 
 * [Quickstart Guide](wiki/Quickstart)
