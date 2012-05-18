@@ -1,4 +1,4 @@
-# File System Layout Considerations
+# Advanced Linux Installation
 
 While Weblounge mostly consists of Java archives (jar files) and configuration files, there are a few directories that Weblounge needs to have write access to. For security reasons, systems engineers usually move as much to read only filesystems as possible in order to prevent manipulation of code and configuration.
 
