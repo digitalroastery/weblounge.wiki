@@ -1,9 +1,9 @@
 # The Weblounge Shell
 After starting weblounge, you will be greeted with the following prompt:
 
-    $
+    weblounge>
 
-Exciting, isn't it?
+If the prompt is not being displayed, hitting `return` will help.
 
 ##The site command
 
@@ -34,3 +34,19 @@ Sites can be controlled with the following commands:
 * `site <id> start`
 * `site <id> stop`
 * `site <id> restart`
+
+## The Cache Command
+
+### Display cache settings
+
+	weblounge> cache list
+	[ 1 ]   Weblounge Test Site .................................... ENABLED 
+	[ 2 ]   swissunihockey.ch ...................................... ENABLED 
+	[ 3 ]   Rivella Games .......................................... ENABLED 
+
+### Clear the cache
+
+To clear the cache for site `swissunihockey.ch`, simply refer to the id that is printed in front:
+
+	weblounge> cache 2 clear
+	weblounge> 02:47:55  INFO (CacheServiceImpl:420) Cache 'www' cleared
