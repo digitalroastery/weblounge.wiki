@@ -111,15 +111,3 @@ Weblounge should now be serving requests at [http://localhost:8080](http://local
 ## Stop
 
 Type `stop 0` at the prompt or press `ctrl+c` to shut down Felix.
-
-
-## Advanced setup
-
-In a production setup, some directories should be configured to reside in read-only locations while others are intended to be writable, i. e. `logs`, `sites-data` and `work`. The following list indicates directories with write access, and the initial scripts should allow for corresponding modifications:
-
-* `WEBLOUNGE_LOG_DIR` is usually configured to `/var/log/weblounge`
-* `WEBLOUNGE_CACHE_DIR` is usually configured to `/var/cache/weblounge`
-* `WEBLOUNGE_TEMP_DIR` is usually configured to `/var/tmp/weblounge`
-* `WEBLOUNGE_SITESDATA_DIR` is usually configured to `/var/lib/weblounge`
-
-Note that the proposed directory locations are tailored to UN*X systems and will be different for flavors of Microsoft Windows.
