@@ -29,9 +29,9 @@ Maven has two phases when it comes to creating a release, and we start with the 
     
 During this process, Maven will ask a few questions regarding version numbers of the release and the new snapshot. Most of these questions can simply be acknowledged.
 
-    What is the release version for "Weblounge"? <release version>: **<enter>**
-    What is SCM release tag or label for "Weblounge"? weblounge-base-<release version>: **<release version>**
-    What is the new development version for "Weblounge"? <release version + 1>-SNAPSHOT: **<enter>**
+    What is the release version for "Weblounge"? <release version>: <enter>
+    What is SCM release tag or label for "Weblounge"? weblounge-base-<release version>: <release version>
+    What is the new development version for "Weblounge"? <release version + 1>-SNAPSHOT: <enter>
 
 Maven will take some time to first run all unit tests and then create the bild artifacts, ending with the well-known maven success report:
 
