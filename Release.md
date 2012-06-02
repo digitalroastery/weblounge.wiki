@@ -60,7 +60,7 @@ Maven has done its due diligence of making sure the project is in a releasable s
 
 This will again take a while, and Maven will upload all release artifacts to the Maven repository as well as creating two commits, one tagged with the relase version and poms adjusted to the release version, and another one preparing for ongoing development with the POMs adjusted to the new snapshot versions.
 
-## Merge the release to master
+## Merge to the release branch
 
 Now that the release has been performed, the Maven repository is up to date and the source is ready for continued development, the release commit (tagged with the release version) needs to be merged to the master branch.
 
@@ -71,7 +71,7 @@ In order to do this, a release branch labeled `release-<version>` is created fro
     git merge release-<release version>
     git branch -d release-<release version>
 
-## Push all local changes
+## Update the remote repository
 
 Everything is now ready to be pushed to the remote repository:
 
