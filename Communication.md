@@ -10,7 +10,7 @@ The benefit of using mailing lists over private communication is that it is a sh
 ## Mailing Lists
 The following mailing lists have been set up at [Google groups](http://groups.google.com):
 
-* **[mailto:weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)** Product announcements as well as project-related, important messages are being sent to this list. The list is open for subscriptioin to anyone.
+* **[weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)** Product announcements as well as project-related, important messages are being sent to this list. The list is open for subscriptioin to anyone.
 
 * **[weblounge-dev@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-dev)** List used by project contributors and committers (aka developers) for their day-to-day work. It serves the process of decision making as well as keeping all developers on the same page with regard to technology and developments in all areas of the project. The list is open for subscriptioin to anyone.
 
