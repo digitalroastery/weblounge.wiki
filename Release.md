@@ -54,7 +54,7 @@ Maven will take some time to first run all unit tests and then create the bild a
 
 Maven has done its due diligence of making sure the project is in a releasable state, and everything is set to perform the release. 
 
-**Note:** this step can only be performed by users that have the rights to release to the [http://maven.entwinemedia.com](Entwine Maven repository).
+**Note:** this step can only be performed by users that have the rights to release to the [Entwine Maven repository](http://maven.entwinemedia.com).
 
     mvn -Prelease release:perform
 
