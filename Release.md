@@ -14,7 +14,7 @@ This command will take a while and eventually end with the lines
 
 After committing these changes, the editor now contains an identical development and production version.
 
-## Push any outstanding changes to `develop`
+## Push remaining local changes
 
 As part of the release, Maven will do a checkout of the current code from the repository, which implicates that the repository needs to be reflecting the latest changes.
 
@@ -86,4 +86,4 @@ The release has been performed, now it's time to inform the community by sending
 * [weblounge-users@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-users)
 * [weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)
 
-Last but not least, the **Roadmap** section of the project's front page needs to be updated to reflect the latest release.
+Last but not least, the [Roadmap](Home) section of the project's front page needs to be updated to reflect the latest release.
