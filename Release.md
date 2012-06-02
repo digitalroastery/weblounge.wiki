@@ -1,0 +1,89 @@
+Whenever the creation of a new release of Weblounge is due, this is the recipe to get it done properly.
+
+## Create a production build of the editor
+
+If code in the editor, which is located in `/modules/weblounge-ui` has been changed since the last release, a production build needs to be created, which is easily done by following theses steps:
+
+    cd /modules/weblounge-ui/src/main/resources
+    ./js steal/buildjs editor/editor.html
+
+This command will take a while and eventually end with the lines
+
+    STYLE BUNDLE > editor/production.css
+    Nice! Compressed: 23.2%  Before: 78.1 kb  After: 60.0 kb
+
+After committing these changes, the editor now contains an identical development and production version.
+
+## Push any outstanding changes to `develop`
+
+As part of the release, Maven will do a checkout of the current code from the repository, which implicates that the repository needs to be reflecting the latest changes.
+
+    git checkout develop
+    git push
+
+## Prepare the release
+
+Maven has two phases when it comes to creating a release, and we start with the `prepare` phase. To make sure that all relevant maven modules get released, a special `release` profile has been created.
+
+    mvn -Prelease release:prepare
+    
+During this process, Maven will ask a few questions regarding version numbers of the release and the new snapshot. Most of these questions can simply be acknowledged.
+
+    What is the release version for "Weblounge"? <release version>: **<enter>**
+    What is SCM release tag or label for "Weblounge"? weblounge-base-<release version>: **<release version>**
+    What is the new development version for "Weblounge"? <release version + 1>-SNAPSHOT: **<enter>**
+
+Maven will take some time to first run all unit tests and then create the bild artifacts, ending with the well-known maven success report:
+
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Reactor Summary:
+    [INFO] 
+    [INFO] Weblounge ......................................... SUCCESS [2:42.857s]
+    [INFO] Weblounge Common API .............................. SKIPPED
+    ....
+    [INFO] Weblounge Workbench ............................... SKIPPED
+    [INFO] ------------------------------------------------------------------------
+    [INFO] BUILD SUCCESS
+    [INFO] ------------------------------------------------------------------------
+    [INFO] Total time: 2:44.467s
+    [INFO] Finished at: Sat Jun 02 10:44:09 CEST 2012
+    [INFO] Final Memory: 13M/265M
+    [INFO] ------------------------------------------------------------------------
+
+## Perform the release
+
+Maven has done its due diligence of making sure the project is in a releasable state, and everything is set to perform the release. 
+
+**Note:** this step can only be performed by users that have the rights to release to the [http://maven.entwinemedia.com](Entwine Maven repository).
+
+    mvn -Prelease release:perform
+
+This will again take a while, and Maven will upload all release artifacts to the Maven repository as well as creating two commits, one tagged with the relase version and poms adjusted to the release version, and another one preparing for ongoing development with the POMs adjusted to the new snapshot versions.
+
+## Merge the release to master
+
+Now that the release has been performed, the Maven repository is up to date and the source is ready for continued development, the release commit (tagged with the release version) needs to be merged to the master branch.
+
+In order to do this, a release branch labeled `release-<version>` is created from that commit, which is then merged into `master`:
+
+    git branch release-<release version> HEAD~1
+    git checkout master
+    git merge release-<release version>
+    git branch -d release-<release version>
+
+## Push all local changes
+
+Everything is now ready to be pushed to the remote repository:
+
+    git push master develop
+
+## Inform the community
+
+The release has been performed, now it's time to inform the community by sending an e-mail announcing the release and containing detailed release notes to the following mailing lists:
+
+* [weblounge-committers@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-committers)
+* [weblounge-dev@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-dev)
+* [weblounge-users@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-users)
+* [weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)
+
+Last but not least, the **Roadmap** section of the project's front page needs to be updated to reflect the latest release.
