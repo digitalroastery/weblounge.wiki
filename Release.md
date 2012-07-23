@@ -75,7 +75,8 @@ In order to do this, a release branch labeled `release-<version>` is created fro
 
 Everything is now ready to be pushed to the remote repository:
 
-    git push master develop
+    git push origin master
+    git push origin develop
 
 ## Inform the community
 
