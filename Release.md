@@ -1,5 +1,28 @@
 Whenever the creation of a new release of Weblounge is due, this is the recipe to get it done properly.
 
+## Start the vote
+Propose a vote on the committers list, including the closed issues and the issues left:
+
+```
+To: "Weblounge Committers List" <weblounge-committers@googlegroups.com>
+Subject: [VOTE] Release Weblounge version X.Y
+
+I am hereby proposing to cut the release X.Y from the release branch, tag Z.
+
+We solved N issues in this release:
+https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=closed
+
+These issues are still outstanding:
+https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=open
+
+Please vote to approve this release:
+
+[ ] +1 Approve the release
+[ ] -1 Veto the release (please provide specific comments)
+
+This vote will be open for 72 hours.
+```
+
 ## Create a production build of the editor
 
 If code in the editor, which is located in `/modules/weblounge-ui` has been changed since the last release, a production build needs to be created, which is easily done by following theses steps:
@@ -78,6 +101,10 @@ Everything is now ready to be pushed to the remote repository:
     git push origin master
     git push origin develop
 
+## Close the milestone and move remaining issues
+
+Move remaining open tickets from the just released milestone to the next one.
+
 ## Inform the community
 
 The release has been performed, now it's time to inform the community by sending an e-mail announcing the release and containing detailed release notes to the following mailing lists:
@@ -86,5 +113,41 @@ The release has been performed, now it's time to inform the community by sending
 * [weblounge-dev@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-dev)
 * [weblounge-users@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-users)
 * [weblounge-announce@googlegroups.com](https://groups.google.com/forum/#!forum/weblounge-announce)
+
+The following text should be used as the template for the announcement:
+
+```
+To: "Weblounge Announce List" <weblounge-announce@googlegroups.com>
+Subject: [ANN] Weblounge version X.Y released
+
+The Weblounge team is pleased to announce the release of Weblounge version X.Y.
+
+These features have been implemented and made it into the release (see the full list at [1]):
+
+  -  short description of each implemented feature.
+
+The following bugs and problems have been resolved (see the full list at [2]):
+
+  -  short description of each resolved issue.
+
+The release is available from the Maven repository at http://maven.entwinemedia.com:
+
+  <dependency>
+      <groupId>ch.entwine.weblounge</groupId>
+      <artifactId>weblounge-xyz</artifactId>
+      <version>X.Y</version>
+  </dependency>
+
+Upgrade notes:
+
+  In order to upgrade from previous releases, a reindex of the sites is required.
+
+A big thank you to the committers and contributors for all your work! This could not have happened without you and I'm glad we were able to work together and get this release out.
+
+<Your Name>
+
+[1]  https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=closed&labels=enhancement
+[2]  https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=closed&labels=bug
+```
 
 Last but not least, the [Roadmap](Home) section of the project's front page needs to be updated to reflect the latest release.
