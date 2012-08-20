@@ -37,7 +37,7 @@ This command will take a while and eventually end with the lines
 
 After committing these changes, the editor now contains an identical development and production version.
 
-## Push remaining local changes
+## Prepare the local git repository
 
 As part of the release, Maven will do a checkout of the current code from the repository, which implicates that the repository needs to be reflecting the latest changes.
 
@@ -100,6 +100,7 @@ The development branch can now be switched to the new SNAPSHOT version:
 
     git checkout develop
     mvn versions:set -DnewVersion=<new version>-SNAPSHOT -DgenerateBackupPoms=false
+    git commit -m "Switched develop to upcoming release <new version>"
 
 ## Update the remote repository
 
