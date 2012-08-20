@@ -44,6 +44,11 @@ As part of the release, Maven will do a checkout of the current code from the re
     git checkout develop
     git push
 
+Now create a release branch. This branch will be used for the release itself and the serve as a maintenance branch for the current release.
+
+    git checkout -b r/release-<release version>
+    git push -u origin r/release-<release version>
+
 ## Prepare the release
 
 Maven has two phases when it comes to creating a release, and we start with the `prepare` phase. To make sure that all relevant maven modules get released, a special `release` profile has been created.
@@ -54,7 +59,6 @@ During this process, Maven will ask a few questions regarding version numbers of
 
     What is the release version for "Weblounge"? <release version>: <enter>
     What is SCM release tag or label for "Weblounge"? weblounge-base-<release version>: <release version>
-    What is the new development version for "Weblounge"? <release version + 1>-SNAPSHOT: <enter>
 
 Maven will take some time to first run all unit tests and then create the bild artifacts, ending with the well-known maven success report:
 
@@ -83,21 +87,25 @@ Maven has done its due diligence of making sure the project is in a releasable s
 
 This will again take a while, and Maven will upload all release artifacts to the Maven repository as well as creating two commits, one tagged with the relase version and poms adjusted to the release version, and another one preparing for ongoing development with the POMs adjusted to the new snapshot versions.
 
-## Merge to the release branch
+## Merge the release branch to master
 
-Now that the release has been performed, the Maven repository is up to date and the source is ready for continued development, the release commit (tagged with the release version) needs to be merged to the master branch.
+Now that the release has been performed and the Maven repository is up to date, the release branch needs to be merged to the master branch because this is where users are looking for the latest and greatest.
 
-In order to do this, a release branch labeled `release-<version>` is created from that commit, which is then merged into `master`:
-
-    git branch release-<release version> HEAD~1
     git checkout master
-    git merge release-<release version>
-    git branch -d release-<release version>
+    git merge r/release-<release version>
+
+## Switch develop to the new version
+
+The development branch can now be switched to the new SNAPSHOT version:
+
+    git checkout develop
+    mvn versions:set -DnewVersion=<new version>-SNAPSHOT -DgenerateBackupPoms=false
 
 ## Update the remote repository
 
 Everything is now ready to be pushed to the remote repository:
 
+    git push origin r/release-<release version>
     git push origin master
     git push origin develop
 
