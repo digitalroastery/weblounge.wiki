@@ -52,15 +52,15 @@ which should yield the following output:
     [ 2 ]   Weblounge Test Site .................................... STARTED 
 
 
-Sites that are currently `STOPPED` can be started by issuing `site &lt;id&gt; start` at the command prompt, so given the above output, you want to make sure that the site with id `2` named `Weblounge Test Site` is started.
+Sites that are currently `STOPPED` can be started by issuing `site <id> start` at the command prompt, so given the above output, you want to make sure that the site with id `2` named `Weblounge Test Site` is started.
 
 Now that everyhting is up and running, take a look at the list of integration tests that are available through the test suite:
 
     > test list
 
-to get a list of all the available integration tests. Single tests can be executed by issuing `test run &lt;id&gt;` at the prompt, while the whole suite of tests is executed using
+to get a list of all the available integration tests. Single tests can be executed by issuing `test <id>` at the prompt, while the whole suite of tests is executed using
 
-    > test run all
+    > test all
 
 Running the integration test suite, you should get output similar to the following:
 
