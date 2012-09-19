@@ -12,7 +12,7 @@ Therefore, every piece of code needs to contain the following license header:
 
     /*
      *  Weblounge: Web Content Management System
-     *  Copyright (c) 2003 - 2011 The Weblounge Team
+     *  Copyright (c) 2003 - 2012 The Weblounge Team
      *  http://entwinemedia.com/weblounge
      *
      *  This program is free software; you can redistribute it and/or
@@ -42,7 +42,7 @@ It is considered a base principle that code must not be checked in unless it is 
 
 ### Integration tests
 
-Weblounge comes with a full suite of integration tests which is used to test functionality against the running system rather than on a code base level. After firing up weblounge, make sure that the test site is up and running. At the Weblounge command prompt, type
+Weblounge comes with a full suite of [integration tests](Integration-Tests) which is used to test functionality against the running system rather than on a code base level. After firing up weblounge, make sure that the test site is up and running. At the Weblounge command prompt, type
 
     > site list
 
