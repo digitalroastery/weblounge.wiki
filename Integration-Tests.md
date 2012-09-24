@@ -34,11 +34,13 @@ Test files are in general following the structure outlined below:
 			<parameter name="query">client</parameter>
 		
 			<!-- assertions -->
-			<assert-status>200,304</assert-status>
-			<assert-exists>
-				<path>//div[@id='main]/h1</path>
-			</assert-exists>
-			...
+			<assertions>
+				<status>200,304</status>
+				<exists>
+					<path>//div[@id='main]/h1</path>
+				</exists>
+				...
+			</assertions>
 		</test-case>
 		
 		<test-case>
@@ -124,44 +126,44 @@ To execute a single test, type `test <test number>` at the command prompt:
 
 ## Assertions
 ### Checking the response status
-#### assert-status
-This assertion check that either one or one out of a list of possible HTTP status codes are set when the response is received from Weblounge. HTTP Status codes are listed as the tag body and separated by a comma if there is more than one possible status.
+#### status
+This assertion check that either one or one out of a list of possible HTTP status codes are set when the response is received from Weblounge. HTTP Status codes are listed as the tag body and separated by whitespace if there is more than one possible status.
 
 _Examples:_
 
 Asserting that a given HTTP status code is returned:
 
-	<assert-status>200</assert-status>
+	<status>200</status>
 
 Asserting that one out of a number of possible HTTP status codes is returned:
 
-	<assert-status>200,304</assert-status>
+	<status>200304</status>
 
 ### Looking for HTML structures
-#### assert-exists
+#### exists
 Checks for the existence of a given path within the HTML or XML structure within the response body.
 
 _Examples:_
 
 Asserting that there is an `h1` tag nests inside the main `div` container:
 
-	<assert-exists>
+	<exists>
 		<path>//div[@id='main']/h1</path>	
-	</assert-exists>
+	</exists>
 
-#### assert-not-exists
+#### not-exists
 Ensures that a given path does not exist in the HTML or XML structure returned by the response body.
 
 _Examples:_
 
 Asserting that there is no `h2` tag nests inside the main `div` container:
 
-	<assert-not-exists>
+	<not-exists>
 		<path>//div[@id='main']/h2</path>	
-	</assert-not-exists>
+	</not-exists>
 
 ### Matching content
-#### assert-equals
+#### equals
 Ensures that a given piece of content can be found in the location specified by the path. The assertion will require an exact match in order to pass, unless it is configured to be less restrictive in terms of whitespace and case handling. Use the `ignorewhitespace` attribute to specify whether differences in whitespace should be ignored and `ignorecase` to ignore differences in character casing.
 
 In order to add more flexibility in content matching, a `regularexpresssion` attribute has been added which, when set to true, specifies that the contents of `value` should be interpreted as a regular expression.
@@ -170,19 +172,19 @@ _Examples:_
 
 Asserting that the `h1` header contains the words "Welcome to Weblounge", where additional or missing whitespaces are ignored but the casing needs to match.
 
-	<assert-equals ignorewhitespace="true" ignorecase="false">
+	<equals ignorewhitespace="true" ignorecase="false">
 		<path>/html/body/h1</path>
 		<value>Welcome to Weblounge</value>
-	</assert-equals>
+	</equals>
 
 Asserting that the same `h1` header matches the given regular expression. Make sure to include the regular expression in a `CDATA` section, as it may well contain characters that break the xml structure of the test definition.
 
-    <assert-equals regularexpression="true">
+    <equals regularexpression="true">
       <path>/html/body/h1</path>
       <value><![CDATA[^hello world i am [\w]* now$]]></value>
-    </assert-equals>
+    </equals>
 
-#### assert-not-equals
+#### not-equals
 Ensures that a piece of content specified by a path does not match a given value. The assertion will require an exact match in order to pass, unless it is configured to be less restrictive in terms of whitespace and case handling. Use the `ignorewhitespace` attribute to specify whether differences in whitespace should be ignored and `ignorecase` to ignore differences in character casing.
 
 In order to add more flexibility in content matching, a `regularexpresssion` attribute has been added which, when set to true, specifies that the contents of `value` should be interpreted as a regular expression.
@@ -191,14 +193,14 @@ _Examples:_
 
 Asserting that the `h1` header does not match the words "Welcome to Weblounge", where additional or missing whitespaces are ignored but the casing needs to match.
 
-	<assert-not-equals ignorewhitespace="true" ignorecase="false">
+	<not-equals ignorewhitespace="true" ignorecase="false">
 		<path>/html/body/h1</path>
 		<value>Welcome to Weblounge</value>
-	</assert-not-equals>
+	</not-equals>
 
 Asserting that the same `h1` header does not match the given regular expression. Make sure to include the regular expression in a `CDATA` section, as it may well contain characters that break the xml structure of the test definition.
 
-    <assert-not-equals regularexpression="true">
+    <not-equals regularexpression="true">
       <path>/html/body/h1</path>
       <value><![CDATA[^hello world i am [\w]* now$]]></value>
-    </assert-not-equals>
+    </not-equals>
