@@ -38,6 +38,17 @@ The latest release of Weblounge (currently 3.1.0) can be found on the `master` b
 ## Maven
 Maven artifacts of both [release](http://maven.entwinemedia.com/content/repositories/releases/) and [snapshot](http://maven.entwinemedia.com/content/repositories/snapshots/) versions are available from Entwine's [Maven repository](http://maven.entwinemedia.com).
 
+
+    <repository>
+      <id>entwine.releases</id>
+      <url>http://maven.entwinemedia.com/content/repositories/releases</url>
+    </repository>
+
+    <repository>
+      <id>entwine.snapshots</id>
+      <url>http://maven.entwinemedia.com/content/repositories/snapshots</url>
+    </repository>
+
 ## License
 Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
