@@ -46,8 +46,8 @@ As part of the release, Maven will do a checkout of the current code from the re
 
 Now create a release branch. This branch will be used for the release itself and the serve as a maintenance branch for the current release.
 
-    git checkout -b r/release-<release version>
-    git push -u origin r/release-<release version>
+    git checkout -b r/<release version>
+    git push -u origin r/<release version>
 
 ## Prepare the release
 
@@ -92,7 +92,7 @@ This will again take a while, and Maven will upload all release artifacts to the
 Now that the release has been performed and the Maven repository is up to date, the release branch needs to be merged to the master branch because this is where users are looking for the latest and greatest.
 
     git checkout master
-    git merge r/release-<release version>
+    git merge r/<release version>
 
 ## Switch develop to the new version
 
@@ -106,7 +106,7 @@ The development branch can now be switched to the new SNAPSHOT version:
 
 Everything is now ready to be pushed to the remote repository:
 
-    git push origin r/release-<release version>
+    git push origin r/<release version>
     git push origin master
     git push origin develop
 
