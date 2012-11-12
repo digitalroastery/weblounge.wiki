@@ -13,6 +13,8 @@ In non-interactive environments, the OSGi shell may not be available. Instead, t
 
 [[images/felix-web-console.png]]
 
+In the console, state information can be obtained on the bundle and component level. At the same time, configuration values can be inspected and changed at runtime, and last but not least, the console shows information on the health and status of the Java Virtual Machine that is running Weblounge.
+
 ## Logging
 
 Weblounge uses [Pax Logging](http://team.ops4j.org/wiki/display/paxlogging/Pax+Logging), which is a logging framework that is bundling a number of log implementations for the OSGi environment. [Log4j](http://logging.apache.org/log4j) is used to define where log files are being located and what to log, defined in all details at `/etc/services/org.ops4j.pax.logging.properties`.
