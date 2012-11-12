@@ -8,6 +8,11 @@ TODO
 
 To facilitate system operators in managing a Weblounge installation, extensions are being provided to the default OSGi shell. The [weblounge shell](Weblounge Shell) document describes which commands are being supported and how to use them.
 
+#### Apache Felix Web Console
+In non-interactive environments, the OSGi shell may not be available. Instead, the [Apache Felix Web Console](http://felix.apache.org/site/apache-felix-web-console.html), reachable at `/system/console` on the Weblounge installation, will reveal all the status information available. Note that only Weblounge users with role "System Administrator" have access to that console.
+
+[[images/felix-web-console.png]]
+
 ## Logging
 
 Weblounge uses [Pax Logging](http://team.ops4j.org/wiki/display/paxlogging/Pax+Logging), which is a logging framework that is bundling a number of log implementations for the OSGi environment. [Log4j](http://logging.apache.org/log4j) is used to define where log files are being located and what to log, defined in all details at `/etc/services/org.ops4j.pax.logging.properties`.
