@@ -15,3 +15,7 @@ TODO
 ## Monitoring
 
 TODO
+
+## Data directories
+
+TODO
