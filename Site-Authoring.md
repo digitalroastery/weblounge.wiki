@@ -37,6 +37,13 @@
 * Caching considerations
 * Helper classes (RequestUtils)
 
+### Image styles
+
+* [Introduction to Image Styles](Introduction to Image Styles)
+* Creating an image style
+* performance considerations
+* Using image styles
+
 ### Jobs
 
 * Introduction to Jobs
