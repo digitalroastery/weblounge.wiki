@@ -16,8 +16,8 @@ Following is a brief overview over what Weblounge provides:
 In case you just want to give Weblounge a try, both the quickstart section as well as the other guides will take you down the right path.
 
 * [Installation Guide](wiki/Installation Guide)
-* [Configuration Guide](wiki/Configuration Guide)
 * [Operations Guide](wiki/Operations Guide)
+* [Configuration Guide](wiki/Configuration Guide)
 * [Site Authoring](wiki/Site Authoring)
 * [Developers Guide](wiki/Developer Guide)
 * [Miscellaneous Documentation](wiki/Miscellaneous)
