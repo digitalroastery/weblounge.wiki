@@ -1,6 +1,6 @@
 # Module descriptor
 
-A module defines building blocks for a site. A building block can be a content element ("pagelet") that is placed on a page, a piece of code that is executed upon a request ("action"), an image style definition that produces a certain variation of an image from the content repository or code that is executed either once or on a regular schedule ("job"). Following is the full list of elements that may be defined by a module:
+Following is the full list of elements that may be defined by a module:
 
    * Identifier
    * Enabled status

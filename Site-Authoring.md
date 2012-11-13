@@ -16,7 +16,7 @@
 
 ### Modules
 
-* Introduction to modules
+* [Introduction to modules](Module)
 * [Module descriptor](Module-Descriptor)
 * Creating a module
 * Special modules
