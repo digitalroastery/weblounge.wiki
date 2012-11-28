@@ -12,7 +12,7 @@ Here is an example from the Amazon Web Services load balancer setup with two Web
 
 ### Weblounge Health Check
 
-The load balancer requires a way to check if a certain instance is still able to answer requests, which is why a load balancer is a great way to implement failover. Weblounge offers a health check URL at `/weblounge-health`, which will return status code `OK` (200) if the instance is ready to serve requests and status code `CONFLICT` (419) if at least one site is marked as offline in Weblounge.
+The load balancer requires a way to check if a certain instance is still able to answer requests, which is why a load balancer is a great way to implement failover. Weblounge offers a health check URL at `/weblounge-health`, which will return status code `200 OK` if the instance is ready to serve requests and status code `419 CONFLICT` if at least one site is marked as offline in Weblounge.
 
     $> curl -I -X GET http://<server url>/weblounge-health
     HTTP/1.1 200 OK
