@@ -59,7 +59,7 @@ In order to make Weblounge work behind an Apache HTTPd server, it is obviously m
 
 It is therefore a good practice to define a default host that will be taking those requests, otherwise a `404 FORBIDDEN` will be Apache's answer, showing the instance as "out of service".
 
-## Apache Httpd virtual host Setup
+### Apache Httpd virtual host Setup
 
 Below is a sample virtual host definition that will forward health checks to Weblounge:
 
