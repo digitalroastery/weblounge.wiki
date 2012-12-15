@@ -1,22 +1,20 @@
-## Miscellaneous
-
-### Security
+## Security
 
 * [Authentication and Authorization](Security)
 * [User and Role provider](User-and-Role-Provider)
 
-### Internationlization
+## Internationlization
 
 * Providing internationalized templates and content
 * [Connecting a site to MyGengo](MyGengo)
 
-### Tag library
+## Tag library
 * Content
 * Resources
 * Security
 * Utility
 
-### Cache
+## Cache
 
 * Tagging
 * API (REST & Java)
