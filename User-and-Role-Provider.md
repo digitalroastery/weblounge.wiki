@@ -1,5 +1,3 @@
-## User and Role Provider
-
 Once a user has hit the Spring Security filter, and Spring Security decides that there needs to be log in because the requested resource is protected by a role that the current user does not have, the Weblounge Directory Service will be asked to provide a user that matches the given login and password, and enriched with the set of roles that this user owns.
 
 In order to provide custom users and roles, a `ch.entwine.weblounge.common.security.DirectoryProvider` needs to be implemented and registered in the OSGi service registry, for example using [Declarative Services](http://wiki.osgi.org/wiki/Declarative_Services) (DS):
