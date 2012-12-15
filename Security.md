@@ -16,22 +16,18 @@ Set `security.enabled` to either `true` or `false`, then restart Weblounge. If s
 
 The default security rules are implemented as a [bundle fragment](http://wiki.osgi.org/wiki/Fragment), and can thus easily be replaced by another bundle fragment shipping a different security configuration file. The fragment is configured to inject the configuration into the `weblounge-kernel` bundle, which is responsible for registering Spring Security in the filter chain.
 
-This is the relevant part from the `weblounge-security` POM that is declaring the bundle to be a fragment and to attach to the host bundle `${project.groupId}.kernel`:
+This is the relevant part from the POM that is declaring the bundle to be a fragment bundle and to attach to the host bundle `ch.entwine.weblounge.kernel`:
 
-    <build>
-      <plugins>
-        <plugin>
-          <groupId>org.apache.felix</groupId>
-          <artifactId>maven-bundle-plugin</artifactId>
-          <configuration>
-            <instructions>
-              <Bundle-SymbolicName>${project.groupId}.security</Bundle-SymbolicName>
-              <Fragment-Host>${project.groupId}.kernel</Fragment-Host>
-            </instructions>
-          </configuration>
-        </plugin>
-      </plugins>
-    </build>
+    <plugin>
+      <groupId>org.apache.felix</groupId>
+      <artifactId>maven-bundle-plugin</artifactId>
+      <configuration>
+        <instructions>
+          <Bundle-SymbolicName>mysite.custom-security</Bundle-SymbolicName>
+          <Fragment-Host>ch.entwine.weblounge.kernel</Fragment-Host>
+        </instructions>
+      </configuration>
+    </plugin>
 
 The declaration basically leads to all resources of the fragment bundle being visible in the host bundle. Please make sure to read up on fragment bundles on the [OSGi wiki](http://wiki.osgi.org/wiki/Fragment), as this exmample provides a very simplyfied and stripped down view only.
 
