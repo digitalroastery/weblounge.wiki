@@ -1,5 +1,10 @@
 ## Miscellaneous
 
+### Security
+
+* [Authentication and Authorization](Security)
+* [User and Role provider](User-and-Role-Provider)
+
 ### Internationlization
 
 * Providing internationalized templates and content
