@@ -87,4 +87,6 @@ The database setup itself is straight forward and contains of four tables only:
 
 The `sites` table contains all sites with a site identifier, while the `users` table obviously contains all users that potentially need access to any of the sites.
 
+#### Creating users
+
 In order to allow access of a certain user to a site, first create an account for the user in the given site by creating an entry in `user_accounts` that is referencing both the user and the site using their id and login name, respectively. Then add the roles for the user in that site to `user_account_roles`, using the newly created account id as a reference and a context and name for the role, such as `mysite` and `role1`. (note that the context serves as a namespace for roles only and does not have any additional meaning).
