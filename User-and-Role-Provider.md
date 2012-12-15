@@ -49,7 +49,7 @@ Use these fields to provide the driver (which needs to be deployed in your OSGi 
 
 #### Database setup
 
-The database setup itself is straight forward and contains of four tables only:
+The database setup itself is straight forward and consists of four tables only. The following `CREATE TABLE` statments are for MySQL, but they can easily be translated to other database engines:
 
     CREATE TABLE `sites` (
       `id` varchar(100) NOT NULL,
