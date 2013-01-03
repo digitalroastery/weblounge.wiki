@@ -35,20 +35,21 @@ Next, logging to the console is defined in terms of layout (how are the log mess
 
 The same is true in terms of log layout for the file. The additional configuration tells the logging framework to use rotating log files and put them into `${weblounge.logdir}`, an environment variable that needs to be specified in the start script using `-Dweblounge.logdir=<path to the log directory>`.
 
-	# File
-	log4j.appender.file=org.apache.log4j.DailyRollingFileAppender
-	log4j.appender.file.layout=org.apache.log4j.PatternLayout
-	log4j.appender.file.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %5p (%C{1}:%L) %m%n
-	log4j.appender.file.DatePattern='.'yyyy-MM-dd-HH
-	log4j.appender.file.File=${weblounge.logdir}/weblounge.log
+    # File
+    log4j.appender.file=org.apache.log4j.RollingFileAppender
+    log4j.appender.file.layout=org.apache.log4j.PatternLayout
+    log4j.appender.file.layout.ConversionPattern=%d{yyyy-MM-dd HH:mm:ss} %5p (%C{1}:%L) %m%n
+    log4j.appender.file.maxFileSize=10MB
+    log4j.appender.file.maxBackupIndex=4
+    log4j.appender.file.File=${weblounge.logdir}/weblounge.log
 	
 Specific Java packages and classes can be set to log levels different from the default one as defined at the top of the file. Like this, debugging and monitoring of certain pieces of functionality can easily be achieved. In this setup, everything that is logged inside the `ch.entwine.weblounge` package (or nested therein) is logged at levee `INFO`, where log statements from the package `org.apache.cxf` are ignored unless their level is `ERROR` or above.
 
-	# Weblounge
-	log4j.logger.ch.entwine.weblounge=INFO
+    # Weblounge
+    log4j.logger.ch.entwine.weblounge=INFO
 
-	# CXF warnings are not interesting
-	log4j.logger.org.apache.cxf=ERROR
+    # CXF warnings are not interesting
+    log4j.logger.org.apache.cxf=ERROR
 
 ## Monitoring
 
