@@ -138,7 +138,7 @@ During maven execution, you will see messages from the tool indicating that the 
 
 If you would like to know more about enhancement of JPA entities, head over to the [OpenJPA web page](http://openjpa.apache.org/entity-enhancement.html).
 
-## Referencing the Entities from the site
+## Referencing the Entities from within the site
 
 By now, the data source is registered as a service and the Blueprint deployer will have created an `EntityManager` that is able to persist the entities in the data source. The last step is to gain access to the entity manager and start using it.
 
@@ -152,6 +152,11 @@ First, the persistence manager's api is defined, because Blueprint requires an i
     
     public interface MySitePersistence {
     
+      /**
+       * Stores the entity in the database.
+       *
+       * @param e the entity to persist
+       */
       public void addEntity(MyEntity e);
     
     }
@@ -198,14 +203,16 @@ Create src/main/resources/OSGI-INF/blueprint/mysite-ds.xml with the following co
       xmlns:jpa="http://aries.apache.org/xmlns/jpa/v1.0.0"
       xmlns:tx="http://aries.apache.org/xmlns/transactions/v1.0.0">
 
-      <bean id="zfvPersistence" class="ch.entwine.weblounge.mysite.MySitePersistenceImpl">
+      <bean id="mysitePersistence" class="ch.entwine.weblounge.mysite.MySitePersistenceImpl">
         <jpa:context property="entityManager" unitname="mysite" />
         <tx:transaction method="*" value="Required" />
       </bean>
 
-      <service ref="zfvPersistence" interface="ch.digitalcafe.weblounge.zfv.ZFVPersistence" />
+      <service ref="mysitePersistence" interface="ch.entwine.weblounge.mysite.MySitePersistence" />
   
     </blueprint>
+
+What we have achieved so far is a persistence manager that is registered as a service in the OSGi service registry. It can be retrieved by referencing the interface `ch.entwine.weblounge.mysite.MySitePersistence` and is ready to be used with a properly configured `EntityManager`.
 
 ### Create hooks into the site
 
@@ -218,23 +225,15 @@ To do this, create a class that extends `ch.entwine.weblounge.common.impl.site.S
     
     public class MySite extends SiteImpl {
 
-      /** JPA entity manager */
-      private EntityManager entityManager = null;
+      /** Persistence manager */
+      private MySitePersistence persistence = null;
 
       /**
-       * Returns the site's entity manager.
-       * @return the entity manager
+       * Sets the site's persistence manager.
+       * @param p the persistence manager
        */
-      public EntityManager getEntityManager() {
-          return entityManager;
-      }
-      
-      /**
-       * Sets the site's entity manager.
-       * @param em the entity manager
-       */
-      public void setEntityManager(EntityManager em) {
-          this.entityManager = em;
+      public void setPersistence(MySitePersistence p) {
+          this.persistence = p;
       }
 
       /**
@@ -242,12 +241,14 @@ To do this, create a class that extends `ch.entwine.weblounge.common.impl.site.S
        * @param e the entity to persist
        */
       public void addEntity(MyEntity e) {
-          entityManager.persist(e);
+          persistence.addEntity(e);
       }
 
       ...    
 
     }
+
+The site is now ready to receive a reference to the persistence manager. By offering delegates to the persistence methods, the datasource can be used by actions or jobs simply by casting the site object to `MySite` and then calling the respective methods.
 
 ### Register the site implementation
 
@@ -262,9 +263,9 @@ By default, Weblounge will use `ch.entwine.weblounge.common.impl.site.SiteImpl` 
 
 ### Create a custom site activator
 
-The site activator is the glue that connects the Weblounge site with the OSGi environment. Therefore, this is also the place to collect service references that are needed by the site.
+The missing link is wiring the persistence manager to the site. Since the site is not instantiated by the OSGi registry but rather by a special activator, this activator is the key to closing the loop. The site activator is the glue that connects the Weblounge site with the OSGi environment. Hence this is the place to collect service references that are needed by the site.
 
-The easiest way of implementing a site activator is to extend the existing implementation at `ch.entwine.weblounge.common.impl.site.SiteActivator` and use the methods `afterActivation()` and `beforeInactivation()` to wire the site and the services.
+The easiest way of implementing a site activator is to extend the existing implementation at `ch.entwine.weblounge.common.impl.site.SiteActivator` and use the methods `beforeActivation()` to wire the site and the services.
 
 In the example, the site activator `MySiteActivator` looks like follows:
 
@@ -273,79 +274,46 @@ In the example, the site activator `MySiteActivator` looks like follows:
     import ch.entwine.weblounge.common.impl.site.SiteActivator;
     import ch.entwine.weblounge.common.site.Site;
 
-    import org.osgi.service.component.ComponentContext;
-
-    import javax.persistence.EntityManager;
-    import javax.persistence.EntityManagerFactory;
-    import javax.sql.DataSource;
+    import org.osgi.framework.BundleContext;
+    import java.util.Map;
 
     /**
      * Activates the site.
      */
     public class MySiteActivator extends SiteActivator {
 
-      /** JPA entity manager */
-      private EntityManager em = null;
-
-      /** JPA entity manager factory */
-      private EntityManagerFactory emf = null;
+      /** The site's persistence manager */
+      private MySitePersistence persistence = null;
 
       /**
        * {@inheritDoc}
        * 
-       * @see ch.entwine.weblounge.common.impl.site.SiteActivator#afterActivation(Site,ComponentContext)
+       * @see ch.entwine.weblounge.common.impl.site.SiteActivator#beforeActivation(Site, BundleContext, Map)
        */
       @Override
-      protected void afterActivation(Site site, ComponentContext context)
-          throws Exception {
-        super.afterActivation(site, context);
-        try {
-          em = emf.createEntityManager();
-          ((MySite) site).setEntityManager(em);
-        } catch (Throwable t) {
-          logger.error("Error creating entity manager: {}", t.getMessage());
-        }
+      protected void beforeActivation(Site site, BundleContext ctx, Map<String, String> props) throws Exception {
+        super.afterActivation(site, ctx, props);
+        ((MySite) site).setPersistence(persistence);
       }
 
       /**
-       * {@inheritDoc}
+       * OSGi Declarative Services callback to set the persistence manager
+       * for the site's database entities.
        * 
-       * @see ch.entwine.weblounge.common.impl.site.SiteActivator#beforeInactivation(Site,ComponentContext)
+       * @param persistence
+       *          the site's persistence manager
+       * @throws ComponentException
+       *           if there is an error initializing this component
        */
-      @Override
-      protected void beforeInactivation(Site site, ComponentContext context) {
-        super.beforeInactivation(site, context);
-        if (em != null) {
-          em.close();
-        }
-      }
-
-      /**
-       * OSGi callback to set JPA data source to use inside this site.
-       * 
-       * @param ds
-       *          the data source
-       */
-      public void setDataSource(DataSource ds) {
-         // just an example, we don't use the data source.
-      }
-
-      /**
-       * OSGi callback to set the JPA entity manager factory for the site's
-       * database entities.
-       * 
-       * @param emf
-       *          the entity manager factory
-       */
-      public void setEntityManagerFactory(EntityManagerFactory emf) {
-        this.emf = emf;
+      public void setPersistence(MySitePersistence persistence) throws ComponentException {
+        this.persistence = persistence;
       }
 
     }
 
 ### Register the site activator
 
-The site itself is loaded by a site activator which is usually registered using Declarative Services. Find the correct component registration in `OSGI-INF` and change it to register the custom activator. Note the markup to reference the entity manager as well as the corresponding data source (remove whichever is not needed):
+The site itself is loaded by a site activator which is registered using Declarative Services. Find the correct component registration in `OSGI-INF` and change it to register the custom activator `MySiteActivator` instead of the standard `SiteActivator`. Note the markup to reference the entity manager as well as the corresponding data source (remove whichever is not needed):
 
     <?xml version="1.0" encoding="UTF-8"?>
     <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0"
@@ -357,9 +325,8 @@ The site itself is loaded by a site activator which is usually registered using 
       <implementation class="ch.entwine.weblounge.mysite.MySiteActivator" />
       <property name="service.description" value="My Site" />
     
-      <reference name="ds" interface="javax.sql.DataSource" cardinality="1..1" policy="static" target="(osgi.jndi.service.name=jdbc/weblounge)" bind="setDataSource" />
-      <reference name="emf" interface="javax.persistence.EntityManagerFactory" cardinality="1..1" policy="static" target="(osgi.unit.name=weblounge)" bind="setEntityManagerFactory" />
+      <reference name="persistence" interface="ch.entwine.weblounge.mysite.MySitePersistence" cardinality="1..1" policy="static" bind="setPersistence" />
     
     </scr:component>
 
-Make sure to add the `activate="activate"` and `deactivate="deactivate"` as part of the component registration, even if your custom site activator does not implement activate() and deactivate(). The super implementation `ch.entwine.weblounge.common.impl.site.SiteActivator` does and relies on these two methods being called.
+Make sure to add the `activate="activate"` and `deactivate="deactivate"` as part of the component registration, even if your custom site activator does not implement activate() and deactivate() itself. The super implementation `ch.entwine.weblounge.common.impl.site.SiteActivator` does and relies on these two methods being called.
