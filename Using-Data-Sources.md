@@ -17,14 +17,12 @@ In the java source folder, implement your JPA entities such as the following:
     @Entity()
     @Table(name = "entities")
     public class MyEntity {
-    
+      ...
       @Id
       @GeneratedValue(strategy = GenerationType.IDENTITY)
       @Column(name = "id", unique = true)
       protected int id;
-
       ...
-
     }
 
 Use the available JPA documentation to properly annotate your entities.
