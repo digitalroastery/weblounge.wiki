@@ -28,7 +28,7 @@ In the java source folder, implement your JPA entities such as the following:
       }
     }
 
-Use the available JPA documentation to properly annotate your entities.
+Use the available JPA documentation to properly annotate your entities. Section 13, "Mapping Metadata" of the [OpenJPA docs](http://openjpa.apache.org/builds/2.2.1/apache-openjpa/docs/main.html) will be a decent starting point.
 
 ### Register the entity as a persistence unit
 
