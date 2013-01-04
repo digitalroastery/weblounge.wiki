@@ -45,9 +45,14 @@ You now need to register your JPA entity as a persistence unit, thereby tying th
         <class>ch.entwine.weblounge.mysite.model.MyOtherJPAEntity</class>
         ...
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <property name="openjpa.jdbc.SynchronizeMappings" value="buildSchema(ForeignKeys=true)"/>
+        </properties>
       </persistence-unit>
     
     </persistence>
+
+The property `openjpa.jdbc.SynchronizeMappings` will create all necessary database objects for you. Note however that you will need to create optimizing indices yourself.
 
 ### Register the persistence unit
 
