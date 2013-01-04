@@ -66,4 +66,4 @@ Note that data sources that are registered this way will only be available if th
 
 ## Using the Data Source
 
-Now that the data source is properly registered in the system, the [following page](Use%20Data%20Source) shows how to used it.
+Now that the data source is properly registered in the system, the [following page](Using%20Data%20Sources) shows how to used it.
