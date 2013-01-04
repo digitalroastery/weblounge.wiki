@@ -10,19 +10,22 @@ This document will demonstrate how to reference the data source and make it avai
 
 In the java source folder, implement your JPA entities such as the following:
 
-    package ch.entwine.weblounge.model;
+    package ch.entwine.weblounge.mysite.model;
     
     import javax.persistence.*;
     
     @Entity()
     @Table(name = "entities")
-    public class MyEntity {
+    public class MyJPAEntity {
       ...
       @Id
       @GeneratedValue(strategy = GenerationType.IDENTITY)
       @Column(name = "id", unique = true)
       protected int id;
       ...
+      MyEntity() {
+        // OpenJPA requires a no-args constructor
+      }
     }
 
 Use the available JPA documentation to properly annotate your entities.
@@ -38,8 +41,8 @@ You now need to register your JPA entity as a persistence unit, thereby tying th
       <persistence-unit name="weblounge" transaction-type="JTA">
         <provider>org.apache.openjpa.persistence.PersistenceProviderImpl</provider>
         <jta-data-source>osgi:service/javax.sql.DataSource/(osgi.jndi.service.name=jdbc/weblounge)</jta-data-source>
-        <class>ch.entwine.weblounge.model.MyEntity</class>
-        <class>ch.entwine.weblounge.model.MyOtherEntity</class>
+        <class>ch.entwine.weblounge.mysite.model.MyJPAEntity</class>
+        <class>ch.entwine.weblounge.mysite.model.MyOtherJPAEntity</class>
         ...
         <exclude-unlisted-classes>true</exclude-unlisted-classes>
       </persistence-unit>
@@ -89,6 +92,47 @@ In order for the Blueprint deployer to be able to reference and/or instantiate a
     </plugin>
 
 Note that the import `org.postgresql.ds` may vary with the actual datasource implementation you are using.
+
+### Turn on enhancement of OpenJpa entities
+
+The JPA specification defines some level of monitoring of JPA entities, and OpenJPA requires either build time or runtime enhancements (bytecode engineering) of the JPA entities in order to implement that monitoring. Add the following snippet to the `<build>` section of the project's POM:
+
+    <plugin>
+      <groupId>org.apache.openjpa</groupId>
+      <artifactId>openjpa-maven-plugin</artifactId>
+      <version>2.2.0</version>
+      <configuration>
+        <includes>
+          **/*JPA*.class,
+        </includes>
+        <addDefaultConstructor>true</addDefaultConstructor>
+        <enforcePropertyRestrictions>true</enforcePropertyRestrictions>
+      </configuration>
+      <executions>
+        <execution>
+          <id>enhancer</id>
+          <phase>process-classes</phase>
+          <goals>
+            <goal>enhance</goal>
+          </goals>
+        </execution>
+      </executions>
+      <dependencies>
+        <dependency>
+          <groupId>org.apache.openjpa</groupId>
+          <artifactId>openjpa</artifactId>
+          <!-- set the version to be the same as the level in your runtime -->
+          <version>2.2.0</version>
+        </dependency>
+      </dependencies>
+    </plugin>
+
+During maven execution, you will see messages from the tool indicating that the entities are being enhanced at build time:
+
+    [INFO] --- openjpa-maven-plugin:2.2.0:enhance (enhancer) @ mysite ---
+    63  mysite  INFO   [main] openjpa.Tool - Enhancer running on type "class ch.entwine.weblounge.mysite.model.MyJPAEntity".
+
+If you would like to know more about enhancement of JPA entities, head over to the [OpenJPA web page](http://openjpa.apache.org/entity-enhancement.html).
 
 ## Referencing the Entities from the site
 
