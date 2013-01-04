@@ -1,6 +1,6 @@
 # How to use Data Sources
 
-If you have been follwing the documentation on [how to register data sources in Weblounge](Registering-Data-Sources), then a data source is already available as a service of type `javax.sql.DataSource` with a service property of `osgi.jndi.service.name=<name>`. Let's follow the example on that page and assume that the datasource name was `jdbc/weblounge`.
+If you have been follwing the documentation on [how to register data sources in Weblounge](Registering-Data-Sources), then a data source is already available as a service of type `javax.sql.DataSource` with a service property of `osgi.jndi.service.name=<name>`. Let's assume that the datasource was registered under the name `jdbc/mysite`.
 
 This document will demonstrate how to reference the data source and make it available to a Weblounge Site.
 
@@ -28,19 +28,19 @@ In the java source folder, implement your JPA entities such as the following:
       }
     }
 
-Use the available JPA documentation to properly annotate your entities. Section 13, "Mapping Metadata" of the [OpenJPA docs](http://openjpa.apache.org/builds/2.2.1/apache-openjpa/docs/main.html) will be a decent starting point.
+Use the available JPA documentation to properly annotate your entities. Section 13, "Mapping Metadata" of the [OpenJPA documentation](http://openjpa.apache.org/builds/2.2.1/apache-openjpa/docs/main.html) will make for a decent starting point.
 
 ### Register the entity as a persistence unit
 
-You now need to register your JPA entity as a persistence unit, thereby tying the entity to a specific datasource. To do this, create a persistence unit definition in `/src/main/resources/META-INF/persistence.xml` similar to the following example:
+the JPA entity now needs to be registered as a persistence unit, thereby tying the entity to a specific datasource, identified by the matching `osgi.jndi.service.name` property "jdbc/mysite". To do this, a persistence unit definition is created in `/src/main/resources/META-INF/persistence.xml` similar to the following example:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <persistence xmlns="http://java.sun.com/xml/ns/persistence"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0">
     
-      <persistence-unit name="weblounge" transaction-type="JTA">
+      <persistence-unit name="mysite" transaction-type="JTA">
         <provider>org.apache.openjpa.persistence.PersistenceProviderImpl</provider>
-        <jta-data-source>osgi:service/javax.sql.DataSource/(osgi.jndi.service.name=jdbc/weblounge)</jta-data-source>
+        <jta-data-source>osgi:service/javax.sql.DataSource/(osgi.jndi.service.name=jdbc/mysite)</jta-data-source>
         <class>ch.entwine.weblounge.mysite.model.MyJPAEntity</class>
         <class>ch.entwine.weblounge.mysite.model.MyOtherJPAEntity</class>
         ...
@@ -52,7 +52,9 @@ You now need to register your JPA entity as a persistence unit, thereby tying th
     
     </persistence>
 
-The property `openjpa.jdbc.SynchronizeMappings` will create all necessary database objects for you. Note however that you will need to create optimizing indices yourself.
+This declaration will make Blueprint instantiate an `EntityManager` with the unit name `mysite` and connect it to the datasource identified through the osgi.jndi.service.name "jdbc/mysite".
+
+The property `openjpa.jdbc.SynchronizeMappings` will create all necessary database objects for you. Note however that optimizing indices need to be created manually.
 
 ### Register the persistence unit
 
@@ -85,18 +87,15 @@ In order for the Blueprint deployer to be able to reference and/or instantiate a
           <Import-Package>
             ...
             javax.persistence,
-            javax.sql,
-            org.osgi.framework,
             org.osgi.service.blueprint,
             org.osgi.service.component,
-            org.postgresql.ds,
             ...
           </Import-Package>
           ...
       </configuration>
     </plugin>
 
-Note that the import `org.postgresql.ds` may vary with the actual datasource implementation you are using.
+Note that there is no import of type `org.postgresql.ds` or similar, that would require a specific driver to be available. Since the datasource is defined outside of the site bundle, the actual datasource implementation is completely transparent to the site bundle.
 
 ### Turn on enhancement of OpenJpa entities
 
@@ -141,13 +140,76 @@ If you would like to know more about enhancement of JPA entities, head over to t
 
 ## Referencing the Entities from the site
 
-By now, the data source is registered as a service and the Blueprint deployer will have created an `EntityManager` that is able to persist the entities in the data source. The last step is to gain access to the entity manager and to start using it.
+By now, the data source is registered as a service and the Blueprint deployer will have created an `EntityManager` that is able to persist the entities in the data source. The last step is to gain access to the entity manager and start using it.
 
-As usual, OSGi offers multiple ways of getting hold of the entity manager. This document describes an approach that will only activate the site once the entity manager is available. A more dynamic way could be to instantiate a service tracker once the site has been activated.
+In order to provide the persistence layer to the site itself or enclosed modules, a persistence manager as well as a custom site implementation is created that uses Declarative Services to reference the entity manager that is created by the Blueprint Deployer. 
 
-### Provide hooks into the site
+### Implement and register the persistence manager
 
-In order to provide the persistence layer to the site itself or enclosed modules, a custom site implementation needs to be created that offers access to the entity manager. To do this, create a class that extends `ch.entwine.weblounge.common.impl.site.SiteImpl`:
+First, the persistence manager's api is defined, because Blueprint requires an interface to be present by list the business methods that the persistence layer offers:
+
+    package ch.entwine.weblounge.mysite;
+    
+    public interface MySitePersistence {
+    
+      public void addEntity(MyEntity e);
+    
+    }
+
+Then add the actual implementation. Make sure to include a method to allow the Blueprint deployer to set the `EntityManager` that is created based on the data source:
+
+    package ch.entwine.weblounge.mysite;
+
+    import javax.persistence.EntityManager;
+    
+    public class MySitePersistenceImpl implements MySitePersistence {
+    
+      /** JPA entity manager */
+      private EntityManager entityManager = null;
+
+      /**
+       * Means for the Blueprint container to sets the entity manager.
+       *
+       * @param em the entity manager
+       */
+      public void setEntityManager(EntityManager em) {
+          this.entityManager = em;
+      }
+
+      /**
+       * Stores the entity in the database.
+       *
+       * @param e the entity to persist
+       */
+      public void addEntity(MyEntity e) {
+          entityManager.persist(e);
+      }
+
+    }
+
+Lastly, Blueprint is asked to turn the persistence manager implementation into an OSGi service and register it, at the same time injecting the persistence manager, configured with a proper jpa context and transaction manager.
+
+Create src/main/resources/OSGI-INF/blueprint/mysite-ds.xml with the following contents:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <blueprint default-activation="eager"
+      xmlns="http://www.osgi.org/xmlns/blueprint/v1.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns:jpa="http://aries.apache.org/xmlns/jpa/v1.0.0"
+      xmlns:tx="http://aries.apache.org/xmlns/transactions/v1.0.0">
+
+      <bean id="zfvPersistence" class="ch.entwine.weblounge.mysite.MySitePersistenceImpl">
+        <jpa:context property="entityManager" unitname="mysite" />
+        <tx:transaction method="*" value="Required" />
+      </bean>
+
+      <service ref="zfvPersistence" interface="ch.digitalcafe.weblounge.zfv.ZFVPersistence" />
+  
+    </blueprint>
+
+### Create hooks into the site
+
+To do this, create a class that extends `ch.entwine.weblounge.common.impl.site.SiteImpl`:
 
     package ch.entwine.weblounge.mysite;
     
