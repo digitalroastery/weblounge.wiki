@@ -249,7 +249,7 @@ The site itself is loaded by a site activator which is usually registered using 
       <property name="service.description" value="My Site" />
     
       <reference name="ds" interface="javax.sql.DataSource" cardinality="1..1" policy="static" target="(osgi.jndi.service.name=jdbc/weblounge)" bind="setDataSource" />
-      <reference name="emf" interface="javax.persistence.EntityManagerFactory" cardinality="1..1" policy="static" bind="setEntityManagerFactory" />
+      <reference name="emf" interface="javax.persistence.EntityManagerFactory" cardinality="1..1" policy="static" target="(osgi.unit.name=weblounge)" bind="setEntityManagerFactory" />
     
     </scr:component>
 
