@@ -19,7 +19,7 @@ In case you just want to give Weblounge a try, both the quickstart section as we
 * [Operations Guide](wiki/Operations Guide)
 * [Configuration Guide](wiki/Configuration Guide)
 * [Site Authoring](wiki/Site Authoring)
-* [Developers Guide](wiki/Developer Guide)
+* [Developers Guide](wiki/Developers Guide)
 * [Miscellaneous Documentation](wiki/Miscellaneous)
 
 To become involved as a developer, the documents around development setup and practices, project communication and governance might be good starting points.
