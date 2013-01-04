@@ -1,6 +1,6 @@
 # How to use Data Sources
 
-If you have been follwing the documentation on [how to register data sources in Weblounge](Register-Data-Sources), then a data source is already available as a service of type `javax.sql.DataSource` with a service property of `osgi.jndi.service.name=<name>`. Let's follow the example on that page and assume that the datasource name was `jdbc/weblounge`.
+If you have been follwing the documentation on [how to register data sources in Weblounge](Registering-Data-Sources), then a data source is already available as a service of type `javax.sql.DataSource` with a service property of `osgi.jndi.service.name=<name>`. Let's follow the example on that page and assume that the datasource name was `jdbc/weblounge`.
 
 This document will demonstrate how to reference the data source and make it available to a Weblounge Site.
 
