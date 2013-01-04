@@ -43,7 +43,7 @@ Following is an example Blueprint data source definition, that is defining a Pos
 
 Once this data source has been loaded into Weblounge, it will be available as an OSGi service as a `javax.sql.DataSource` with a service property of `(osgi.jndi.service.name=jdbc/weblounge)`.
 
-There are two ways of deploying the Blueprint Service definition to Weblounge: Either drop it into `etc/datasource` or include it with the site directly. The data source can be found in the "Services" section of the [Apache Felix Web Console]() at `/system/console/services`;
+There are two ways of deploying the Blueprint Service definition to Weblounge: Either drop it into `etc/datasource` or include it with the site directly. The data source can be found in the "Services" section of the [Apache Felix Web Console]() at `/system/console/services`.
 
 ### Method 1: drop service definition into etc/datasource
 
