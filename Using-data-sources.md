@@ -1,0 +1,256 @@
+# How to use Data Sources
+
+If you have been follwing the documentation on [how to register data sources in Weblounge](Register-Data-Sources), then a data source is already available as a service of type `javax.sql.DataSource` with a service property of `osgi.jndi.service.name=<name>`. Let's follow the example on that page and assume that the datasource name was `jdbc/weblounge`.
+
+This document will demonstrate how to reference the data source and make it available to a Weblounge Site.
+
+## Registering JPA entities and persistence units
+
+### Create the entities
+
+In the java source folder, implement your JPA entities such as the following:
+
+    package ch.entwine.weblounge.model;
+    
+    import javax.persistence.*;
+    
+    @Entity()
+    @Table(name = "entities")
+    public class MyEntity {
+    
+      @Id
+      @GeneratedValue(strategy = GenerationType.IDENTITY)
+      @Column(name = "id", unique = true)
+      protected int id;
+
+      ...
+
+    }
+
+Use the available JPA documentation to properly annotate your entities.
+
+### Register the entity as a persistence unit
+
+You now need to register your JPA entity as a persistence unit, thereby tying the entity to a specific datasource. To do this, create a persistence unit definition in `/src/main/resources/META-INF/persistence.xml` similar to the following example:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <persistence xmlns="http://java.sun.com/xml/ns/persistence"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.0">
+    
+      <persistence-unit name="weblounge" transaction-type="JTA">
+        <provider>org.apache.openjpa.persistence.PersistenceProviderImpl</provider>
+        <jta-data-source>osgi:service/javax.sql.DataSource/(osgi.jndi.service.name=jdbc/weblounge)</jta-data-source>
+        <class>ch.entwine.weblounge.model.MyEntity</class>
+        <class>ch.entwine.weblounge.model.MyOtherEntity</class>
+        ...
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+      </persistence-unit>
+    
+    </persistence>
+
+### Register the persistence unit
+
+In order for the persistence unit to be activated and associated with the data source, it needs to be listed inside of the `<Meta-Persistence>` section of the Maven Bundle Plugin configuration:
+
+    <plugin>
+      <groupId>org.apache.felix</groupId>
+      <artifactId>maven-bundle-plugin</artifactId>
+      <configuration>
+        <instructions>
+          ...
+          <Meta-Persistence>
+            META-INF/persistence.xml
+          </Meta-Persistence>
+          ...
+        </instructions>
+      </configuration>
+    </plugin>
+
+### Import required packages
+
+In order for the Blueprint deployer to be able to reference and/or instantiate all relevant classes, their import statements need to be added to the project pom:
+
+    <plugin>
+      <groupId>org.apache.felix</groupId>
+      <artifactId>maven-bundle-plugin</artifactId>
+      <configuration>
+        <instructions>
+          ...
+          <Import-Package>
+            ...
+            javax.persistence,
+            javax.sql,
+            org.osgi.framework,
+            org.osgi.service.blueprint,
+            org.osgi.service.component,
+            org.postgresql.ds,
+            ...
+          </Import-Package>
+          ...
+      </configuration>
+    </plugin>
+
+Note that the import `org.postgresql.ds` may vary with the actual datasource implementation you are using.
+
+## Referencing the Entities from the site
+
+By now, the data source is registered as a service and the Blueprint deployer will have created an `EntityManager` that is able to persist the entities in the data source. The last step is to gain access to the entity manager and to start using it.
+
+As usual, OSGi offers multiple ways of getting hold of the entity manager. This document describes an approach that will only activate the site once the entity manager is available. A more dynamic way could be to instantiate a service tracker once the site has been activated.
+
+### Provide hooks into the site
+
+In order to provide the persistence layer to the site itself or enclosed modules, a custom site implementation needs to be created that offers access to the entity manager. To do this, create a class that extends `ch.entwine.weblounge.common.impl.site.SiteImpl`:
+
+    package ch.entwine.weblounge.mysite;
+    
+    import ch.entwine.weblounge.common.impl.site.SiteImpl;
+    import javax.persistence.EntityManager;
+    
+    public class MySite extends SiteImpl {
+
+      /** JPA entity manager */
+      private EntityManager entityManager = null;
+
+      /**
+       * Returns the site's entity manager.
+       * @return the entity manager
+       */
+      public EntityManager getEntityManager() {
+          return entityManager;
+      }
+      
+      /**
+       * Sets the site's entity manager.
+       * @param em the entity manager
+       */
+      public void setEntityManager(EntityManager em) {
+          this.entityManager = em;
+      }
+
+      /**
+       * Stores the entity in the database.
+       * @param e the entity to persist
+       */
+      public void addEntity(MyEntity e) {
+          entityManager.persist(e);
+      }
+
+      ...    
+
+    }
+
+### Register the site implementation
+
+By default, Weblounge will use `ch.entwine.weblounge.common.impl.site.SiteImpl` when a site implementation is needed. To change this, open the site descriptor `src/main/resources/site/site.xml` and add the following `<class>` entry:
+
+    <site id="mysite" xmlns="http://www.entwinemedia.com/weblounge/3.0/site" ... >
+      ...
+      <class>ch.entwine.weblounge.mysite.MySite</class>
+      <name>My Site</name>
+      ...
+    </site>
+
+### Create a custom site activator
+
+The site activator is the glue that connects the Weblounge site with the OSGi environment. Therefore, this is also the place to collect service references that are needed by the site.
+
+The easiest way of implementing a site activator is to extend the existing implementation at `ch.entwine.weblounge.common.impl.site.SiteActivator` and use the methods `afterActivation()` and `beforeInactivation()` to wire the site and the services.
+
+In the example, the site activator `MySiteActivator` looks like follows:
+
+    package ch.entwine.weblounge.mysite;
+
+    import ch.entwine.weblounge.common.impl.site.SiteActivator;
+    import ch.entwine.weblounge.common.site.Site;
+
+    import org.osgi.service.component.ComponentContext;
+
+    import javax.persistence.EntityManager;
+    import javax.persistence.EntityManagerFactory;
+    import javax.sql.DataSource;
+
+    /**
+     * Activates the site.
+     */
+    public class MySiteActivator extends SiteActivator {
+
+      /** JPA entity manager */
+      private EntityManager em = null;
+
+      /** JPA entity manager factory */
+      private EntityManagerFactory emf = null;
+
+      /**
+       * {@inheritDoc}
+       * 
+       * @see ch.entwine.weblounge.common.impl.site.SiteActivator#afterActivation(Site,ComponentContext)
+       */
+      @Override
+      protected void afterActivation(Site site, ComponentContext context)
+          throws Exception {
+        super.afterActivation(site, context);
+        try {
+          em = emf.createEntityManager();
+          ((MySite) site).setEntityManager(em);
+        } catch (Throwable t) {
+          logger.error("Error creating entity manager: {}", t.getMessage());
+        }
+      }
+
+      /**
+       * {@inheritDoc}
+       * 
+       * @see ch.entwine.weblounge.common.impl.site.SiteActivator#beforeInactivation(Site,ComponentContext)
+       */
+      @Override
+      protected void beforeInactivation(Site site, ComponentContext context) {
+        super.beforeInactivation(site, context);
+        if (em != null) {
+          em.close();
+        }
+      }
+
+      /**
+       * OSGi callback to set JPA data source to use inside this site.
+       * 
+       * @param ds
+       *          the data source
+       */
+      public void setDataSource(DataSource ds) {
+         // just an example, we don't use the data source.
+      }
+
+      /**
+       * OSGi callback to set the JPA entity manager factory for the site's
+       * database entities.
+       * 
+       * @param emf
+       *          the entity manager factory
+       */
+      public void setEntityManagerFactory(EntityManagerFactory emf) {
+        this.emf = emf;
+      }
+
+    }
+
+### Register the site activator
+
+The site itself is loaded by a site activator which is usually registered using Declarative Services. Find the correct component registration in `OSGI-INF` and change it to register the custom activator. Note the markup to reference the entity manager as well as the corresponding data source (remove whichever is not needed):
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0"
+      immediate="true"
+      activate="activate"
+      deactivate="deactivate"
+      name="My Site">
+    
+      <implementation class="ch.entwine.weblounge.mysite.MySiteActivator" />
+      <property name="service.description" value="My Site" />
+    
+      <reference name="ds" interface="javax.sql.DataSource" cardinality="1..1" policy="static" target="(osgi.jndi.service.name=jdbc/weblounge)" bind="setDataSource" />
+      <reference name="emf" interface="javax.persistence.EntityManagerFactory" cardinality="1..1" policy="static" bind="setEntityManagerFactory" />
+    
+    </scr:component>
+
+Make sure to add the `activate="activate"` and `deactivate="deactivate"` as part of the component registration, even if your custom site activator does not implement activate() and deactivate(). The super implementation `ch.entwine.weblounge.common.impl.site.SiteActivator` does and relies on these two methods being called.
