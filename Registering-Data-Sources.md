@@ -8,11 +8,11 @@ The following document describes in detail how a database can be set up and regi
 
 ## Driver
 
-In order to connect to a database server, a jdbc driver is needed. Note that the driver needs to be OSGi compatible and register an `org.osgi.service.jdbc/DataSourceFactory` in the OSGi service registry. 
+In order to connect to a database server, a jdbc driver is needed. Note that the driver needs to be OSGi compatible and register an `org.osgi.service.jdbc.DataSourceFactory` in the OSGi service registry. 
 
 A couple of suitably packaged drivers can be found as part of the [Apache Gemini](http://www.eclipse.org/gemini/) project. For your convenience, Weblounge comes prepackaged with a MySQL 5.1 driver and a PostgreSQL 8.4 driver. 
 
-The drivers are located in `lib/local`, and there are corresponding entries in `etc/system.properties` that need to be activated (start level 4). Additional drivers can be registered in the same way, just make sure they are suited for use in an OSGi environment, exposing a `DataSourceFactory` to the other services.
+The drivers are located in `lib/local`, with corresponding entries in `etc/system.properties` that need to be activated (start level 4). Additional drivers can be registered in the same way, just make sure they are suited for use in an OSGi environment, exposing a `DataSourceFactory` to the other services.
 
 ## Blueprint Data Source registration
 
@@ -28,7 +28,6 @@ Following is an example Blueprint data source definition, that is defining a Pos
       <bean id="webloungeDS" class="org.postgresql.ds.PGSimpleDataSource">
         <property name="databaseName" value="weblounge" />
         <property name="serverName" value="localhost"/>
-        <property name="portNumber" value="5432"/>
         <property name="user" value="admin"/>
         <property name="password" value="weblounge"/>
       </bean>
@@ -40,6 +39,8 @@ Following is an example Blueprint data source definition, that is defining a Pos
       </service>
   
     </blueprint>
+
+When using a MySQL based datasource, replace the `class` attribute in the sample above with `com.mysql.jdbc.jdbc2.optional.MysqlDataSource`.
 
 Once this data source has been loaded into Weblounge, it will be available as an OSGi service as a `javax.sql.DataSource` with a service property of `(osgi.jndi.service.name=jdbc/weblounge)`.
 
