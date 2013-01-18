@@ -107,7 +107,7 @@ Then merge through to master:
 The development branch can now be switched to the new SNAPSHOT version:
 
     git checkout develop
-    mvn versions:set -DnewVersion=<new version>-SNAPSHOT -DgenerateBackupPoms=false
+    mvn versions:set -Prelease -DnewVersion=<new version>-SNAPSHOT -DgenerateBackupPoms=false
     git commit -m "Switched develop to upcoming release <new version>"
 
 Which means that now we are also ready to push the current development branch:
