@@ -110,12 +110,8 @@ The development branch can now be switched to the new SNAPSHOT version:
     mvn versions:set -DnewVersion=<new version>-SNAPSHOT -DgenerateBackupPoms=false
     git commit -m "Switched develop to upcoming release <new version>"
 
-## Update the remote repository
+Which means that now we are also ready to push the current development branch:
 
-Everything is now ready to be pushed to the remote repository:
-
-    git push origin r/<release version>
-    git push origin master
     git push origin develop
 
 ## Close the milestone and move remaining issues
