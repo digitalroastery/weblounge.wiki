@@ -151,6 +151,8 @@ The release is available from the Maven repository at http://maven.entwinemedia.
       <version>X.Y</version>
   </dependency>
 
+A binary download is available from [3].
+
 Upgrade notes:
 
   In order to upgrade from previous releases, a reindex of the sites is required.
@@ -161,6 +163,7 @@ A big thank you to the committers and contributors for all your work! This could
 
 [1]  https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=closed&labels=enhancement
 [2]  https://github.com/entwinemedia/weblounge/issues?milestone=3&page=1&state=closed&labels=bug
+[3]  http://downloads.entwinemedia.com/weblounge/weblounge-X.Y.Z.zip
 ```
 
 Last but not least, the [Roadmap](Home) section of the project's front page needs to be updated to reflect the latest release.
