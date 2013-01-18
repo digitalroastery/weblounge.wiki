@@ -94,11 +94,13 @@ Weblounge uses one branch for a series of releases that are belonging to the sam
 
     git checkout r/<release branch>
     git merge develop
+    git push orgin r/<release branch>
 
 Then merge through to master:
 
     git checkout master
     git merge r/<release branch>
+    git push origin master
 
 ## Switch develop to the new version
 
