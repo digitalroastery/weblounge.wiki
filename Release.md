@@ -37,19 +37,12 @@ This command will take a while and eventually end with the lines
 
 After committing these changes, the editor now contains an identical development and production version.
 
-## Prepare the local git repository
+## Prepare the release
 
 As part of the release, Maven will do a checkout of the current code from the repository, which implicates that the repository needs to be reflecting the latest changes.
 
     git checkout develop
     git push
-
-Now create a release branch. This branch will be used for the release itself and the serve as a maintenance branch for the current release.
-
-    git checkout -b r/<release version>
-    git push -u origin r/<release version>
-
-## Prepare the release
 
 Maven has two phases when it comes to creating a release, and we start with the `prepare` phase. To make sure that all relevant maven modules get released, a special `release` profile has been created.
 
@@ -87,12 +80,25 @@ Maven has done its due diligence of making sure the project is in a releasable s
 
 This will again take a while, and Maven will upload all release artifacts to the Maven repository as well as creating two commits, one tagged with the relase version and poms adjusted to the release version, and another one preparing for ongoing development with the POMs adjusted to the new snapshot versions.
 
+For some reason, the Maven release plugin will revert the changes it made to the POM versions, meaning that after the commit with the release tag on it, there will be another one that reads "rollback changes from release preparation". That commit is not needed, so before the changes are pushed, it needs to be rolled back:
+
+    git reset --hard HEAD^
+
+The latest commit should now be the one with the release tag on it.
+
 ## Merge the release branch to master
 
-Now that the release has been performed and the Maven repository is up to date, the release branch needs to be merged to the master branch because this is where users are looking for the latest and greatest.
+Now that the release has been performed and the Maven repository is up to date, the develop branch branch needs to be merged to the release branch as well as the master branch because this is where users are looking for the latest and greatest.
+
+Weblounge uses one branch for a series of releases that are belonging to the same major version. For example, a release `3.1.4` will be released on the `3.1.x` branch:
+
+    git checkout r/<release branch>
+    git merge develop
+
+Then merge through to master:
 
     git checkout master
-    git merge r/<release version>
+    git merge r/<release branch>
 
 ## Switch develop to the new version
 
