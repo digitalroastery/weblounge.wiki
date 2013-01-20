@@ -35,9 +35,11 @@ After having pushed **Weblounge 3.1** out the door in October 2012, with a coupl
 ## Source
 The latest release of Weblounge (currently 3.1.3) can be found on the `master` branch of the [git repository](http://github.com/entwinemedia/weblounge), whereas the latest, cutting edge version will be available on the `develop` branch.
 
+## Download
+A binary version (zipped) is available for [download](http://downloads.entwinemedia.com/weblounge/weblounge-3.1.4.zip).
+
 ## Maven
 Maven artifacts of both [release](http://maven.entwinemedia.com/content/repositories/releases/) and [snapshot](http://maven.entwinemedia.com/content/repositories/snapshots/) versions are available from Entwine's [Maven repository](http://maven.entwinemedia.com).
-
 
     <repository>
       <id>entwine.releases</id>
