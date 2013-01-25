@@ -8,11 +8,17 @@ The following document describes in detail how a database can be set up and regi
 
 ## Driver
 
-In order to connect to a database server, a jdbc driver is needed. Note that the driver needs to be OSGi compatible and register an `org.osgi.service.jdbc.DataSourceFactory` in the OSGi service registry. 
+In order to connect to a database server, an OSGi compatible jdbc driver is needed, which means that the JDBC driver needs to register an `org.osgi.service.jdbc.DataSourceFactory` in the OSGi service registry.
 
-A couple of suitably packaged drivers can be found as part of the [Apache Gemini](http://www.eclipse.org/gemini/) project. For your convenience, Weblounge comes prepackaged with a MySQL 5.1 driver and a PostgreSQL 8.4 driver. 
+### Default H2
 
-The drivers are located in `lib/local`, with corresponding entries in `etc/system.properties` that need to be activated (start level 4). Additional drivers can be registered in the same way, just make sure they are suited for use in an OSGi environment, exposing a `DataSourceFactory` to the other services.
+As a convenience, Weblounge comes with an [H2](http://www.h2database.com) database driver that will create a local database upon startup. That default database is configured in `/etc/datasource/weblounge-ds.xml` and will put its files into `work/h2`.
+
+### Additional drivers
+
+A couple of suitably packaged drivers can be found as part of the [Apache Gemini](http://www.eclipse.org/gemini/) project. In addition, the [Pax JDBC](http://team.ops4j.org/wiki/display/PAXJDBC/Pax+JDBC) project is offering OSGi enablers for existing JDBC drivers, meaning that you are able to deploy a non-OSGi JDBC driver and add the Pax JDBC driver adapters to register these drivers as datasources.
+
+A best practice is to put the drivers into `lib/local`, and add corresponding entries to `etc/system.properties` at start level 4.
 
 ## Blueprint Data Source registration
 
