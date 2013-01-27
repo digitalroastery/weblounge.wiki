@@ -17,7 +17,9 @@ Weblounge comes with support for OpenJPA, a persistence framework enabled for OS
 
 ## Using Weblounge security
 
-Weblounge offers users and roles as two basic concepts for securing content and restricting access to resources. This introductory document to [Weblounge Security](Security) explains these concepts and shows code examples on how to use them.
+An introductory document to [Weblounge Security](Security) explains the basics of the security architecture and details how to configure it, turn it on or off.
+
+Weblounge offers [users and roles](Users and Roles) as two basic concepts for securing content and restricting access to resources. 
 
 The next article shows how the site is secured by means of Spring Security configuration and user and role management and details the approach of adjusting the [Site Security](Site Security) by writing a custom directory provider and adjusting the Spring Security configuration.
 
