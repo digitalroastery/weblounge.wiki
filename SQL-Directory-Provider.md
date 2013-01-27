@@ -73,6 +73,16 @@ Creates a new account with the given username, password and e-mail address. The 
 
 Updates the account properties such as the owner's name, e-mail etc. This method can only be called by the user itself or a user with role `weblounge:siteadministrator`.
 
+#### Updates a password
+`PUT /acount/{account}/password`
+
+Updates the account password. This method can only be called by the user itself or a user with role `weblounge:siteadministrator`.
+
+#### Updates a challenge
+`PUT /acount/{account}/challenge`
+
+Updates the account challenge and the corresponding response. This method can only be called by the user itself or a user with role `weblounge:siteadministrator`.
+
 #### Delete a user
 `DELETE /account/{account}`
 
