@@ -13,16 +13,16 @@ First, the `weblounge` group is created:
 	
 Then the user `weblounge` is added. Make sure that the user has no password set and a login shell of `/sbin/nologin` in order to prevent anyone from logging into the system with this login.
 
-	$> useradd -g weblounge -d /usr/share/weblounge -s /sbin/nologin weblounge
+	$> useradd -g weblounge -d /opt/weblounge -s /sbin/nologin weblounge
 
 ## <a id="directorylayout"></a>Directory layout
-### /usr/share/weblounge
+### /opt/weblounge
 
 This is the weblounge user's home directory and contains the read-only files and directories as well as symbolic links to the other relevant directories. Both the `bin` and `lib` directory contain what can be found in the weblounge home directory after following the [Quickstart Guide](Quickstart).
 
 	
 
-	$> ls -l /usr/share/weblounge
+	$> ls -l /opt/weblounge
 	drwxr-xr-x. root root  bin
 	lrwxrwxrwx. root root  cache -> /var/cache/weblounge
 	lrwxrwxrwx. root root  etc -> /etc/weblounge
@@ -130,7 +130,7 @@ The following settings specify the user and group that Weblounge will run as. Ma
 This section defines the location of the directories as described [above](#directorylayout). If you have been following the instructions on the directory layout, there will be no need to change anything.
 
 	# Where Weblounge is located
-	WEBLOUNGE_HOME="/usr/share/weblounge"
+	WEBLOUNGE_HOME="/opt/weblounge"
 
 	# Configuration files for Weblounge
 	WEBLOUNGE_CONF_DIR="/etc/weblounge"
