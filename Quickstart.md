@@ -26,6 +26,12 @@ Both building Weblounge from source and running it requires the definition of th
 
     $> export WEBLOUNGE_HOME=<path to weblounge checkout>
 
+### Setting suitable memory settings for Maven
+
+Maven is a Java application itself and by default is running with the standard memory settings. Unfortunately, those settings are not sufficient in order to build Weblounge, which is why `MAVEN_OPTS` need to be specified that assign more memory to the Maven process:
+
+    $> export MAVEN_OPTS=-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m
+
 ## Checkout and Build
 
 Using your favorite git client, checkout the code and either switch to the `master` or to the `develop` branch. Master contains releases only, while develop represents the current SNAPSHOT releases.
