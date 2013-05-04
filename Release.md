@@ -118,6 +118,10 @@ Which means that now we are also ready to push the current development branch:
 
 Move remaining open tickets from the just released milestone to the next one.
 
+## Create and upload the binary release
+
+Create a zip file of the current release and upload it to http://downloads.entwinemedia.com/weblounge/weblounge-<release version>.zip. Then update the [download section ](Home#download) on the [Roadmap](Home) with the new link.
+
 ## Inform the community
 
 The release has been performed, now it's time to inform the community by sending an e-mail announcing the release and containing detailed release notes to the following mailing lists:
