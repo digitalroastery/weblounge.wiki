@@ -120,7 +120,7 @@ Move remaining open tickets from the just released milestone to the next one.
 
 ## Create and upload the binary release
 
-Create a zip file of the current release and upload it to http://downloads.entwinemedia.com/weblounge/weblounge-<release version>.zip. Then update the [download section ](Home#download) on the [Roadmap](Home) with the new link.
+Create a zip file of the current release and upload it to downloads.entwinemedia.com/weblounge/weblounge-<release version>.zip. Then update the [download section ](/entwinemedia/weblounge/wiki#download) on the [project home page](Home) with the new link.
 
 ## Inform the community
 
