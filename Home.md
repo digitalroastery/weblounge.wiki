@@ -34,10 +34,10 @@ To become involved as a developer, the documents around development setup and pr
 After having pushed **Weblounge 3.1** out the door in October 2012, with a couple of minor releases following, further progress on the project may be tracked by looking at the commit messages and [tickets](issues). Visit the [roadmap](wiki/Roadmap) document to find a list of goals for the upcoming 3.2 release, scheduled at the beginning of 2013.
 
 ## Source
-The latest release of Weblounge (currently 3.1.4) can be found on the `master` branch of the [git repository](http://github.com/entwinemedia/weblounge), whereas the latest, cutting edge version will be available on the `develop` branch.
+The latest release of Weblounge (currently 3.1.7) can be found on the `master` branch of the [git repository](http://github.com/entwinemedia/weblounge), whereas the latest, cutting edge version will be available on the `develop` branch.
 
 ## Download
-A binary release of the latest version is available for [download](http://downloads.entwinemedia.com/weblounge/weblounge-3.1.4.zip) as a zipped archive and ready to be launched.
+A binary release of the latest version is available for [download](http://downloads.entwinemedia.com/weblounge/weblounge-3.1.7.zip) as a zipped archive and ready to be launched.
 
 ## Maven
 Maven artifacts of both [release](http://maven.entwinemedia.com/content/repositories/releases/) and [snapshot](http://maven.entwinemedia.com/content/repositories/snapshots/) versions are available from Entwine's [Maven repository](http://maven.entwinemedia.com).
