@@ -30,7 +30,7 @@ Both building Weblounge from source and running it requires the definition of th
 
 Maven is a Java application itself and by default is running with the standard memory settings. Unfortunately, those settings are not sufficient in order to build Weblounge, which is why `MAVEN_OPTS` need to be specified that assign more memory to the Maven process:
 
-    $> export MAVEN_OPTS=-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m
+    $> export MAVEN_OPTS="-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m"
 
 ## Checkout and Build
 
