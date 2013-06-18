@@ -27,7 +27,7 @@ This vote will be open for 72 hours.
 
 If code in the editor, which is located in `/modules/weblounge-ui` has been changed since the last release, a production build needs to be created, which is easily done by following theses steps:
 
-    cd /modules/weblounge-ui/src/main/resources
+    cd modules/weblounge-ui/src/main/resources
     ./js steal/buildjs editor/editor.html
 
 This command will take a while and eventually end with the lines
