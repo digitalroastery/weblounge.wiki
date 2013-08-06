@@ -32,6 +32,31 @@ Maven is a Java application itself and by default is running with the standard m
 
     $> export MAVEN_OPTS="-Xms256m -Xmx512m -XX:PermSize=64m -XX:MaxPermSize=128m"
 
+## Optional Helper Applications
+
+### ImageMagick
+
+Weblounge is using server side scaling of images in order to send as little data over the wire and thereby make web pages load as fast as possible. Even though a native Java implementation is present to do the job, ImageMagick is much more powerful and supports way more image formats.
+
+    $> yum install ImageMagick
+
+ImageMagick is available to install in many ways, including but not limited to CentOS/RHEL's yum and Mac OS X's Homebrew or MacPorts.
+
+### PhantomJS
+
+In order to deliver preview images of web pages, mostly used in the Weblounge editor, [PhantomJS](http://phantomjs.org) is used as a headless browser, rendering the output on the server side first to HTML and then into an image.
+
+    $> yum install PhantomJS
+
+For some platforms, PhantomJS is available as a packaged install. However, there are [binary downloads](http://phantomjs.org/donwload.html) for most platforms and it's manual installation is as simple as:
+
+    $> curl -O https://phantomjs.googlecode.com/files/phantomjs-1.9.1-linux-i686.tar.bz2
+    $> tar xvf phantomjs-1.9.1-linux-i686.tar.bz2
+    $> mkdir -p <weblounge.home>/lib/libexec
+    $> cp phantomjs-1.9.1-linux-i686/bin/phantomjs <weblounge.home>/lib/libexec/
+
+On some platforms, the libraries freetype and fontconfig need to be installed to complete the installation.
+
 ## Checkout and Build
 
 Using your favorite git client, checkout the code and either switch to the `master` or to the `develop` branch. Master contains releases only, while develop represents the current SNAPSHOT releases.
