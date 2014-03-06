@@ -21,7 +21,7 @@ Each composer on a site must be unique by its identifier.
 
 ### Pagelet
 
-Visit the [Pagelets wiki page](Pagelets.md) for more information about pagelets.
+Visit the [Pagelets wiki page](Pagelets) for more information about pagelets.
 
 ## Serialization types
 
