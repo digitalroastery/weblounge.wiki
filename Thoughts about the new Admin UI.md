@@ -49,5 +49,5 @@ The pagelet editor should come with two default themes "dark" & "light". As a si
 * Must run smooth also with a large (>100'000) amount of resources
 * User must be able to find the desired resource within seconds! Therefore the "way of search" needs to be very well thought out. This means:
     * The user should not need to know too much about the internals (way, how resources are stored)
-		* Idealy, there's not only one way to Rome :-) That means for example: Selecting the resource type (image/movie/file) should not only be possible by selecting them by checkboxes but also by typing something in the search bar or by keyboard shortcuts.
+    * Ideally, there's not only one way to Rome :-) That means for example: Selecting the resource type (image/movie/file) should not only be possible by selecting them by checkboxes but also by typing something in the search bar or by keyboard shortcuts.
 		
