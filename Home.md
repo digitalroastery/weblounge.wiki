@@ -53,7 +53,7 @@ Maven artifacts of both [release](http://maven.entwinemedia.com/content/reposito
     </repository>
 
 ## License
-Weblounge is licensed under the [GNU General Public License](http://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+Weblounge is licensed under the [GNU Library General Public License](http://www.gnu.org/licenses/old-licenses/lgpl-2.0.html).
 
 **Free as in...**
 
