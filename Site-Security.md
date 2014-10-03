@@ -1,4 +1,4 @@
- # Adjusting the Site Security
+# Adjusting the Site Security
 
 Weblounge uses [Spring Security](http://www.springsource.org/spring-security) as the security layer, which allows for a rich set of possibilities when it comes to tying in any kind of authentication and authorization providers. It also offers quite some flexibility when it comes to choosing which urls should be accessible by which users, based on roles that a users has.
 
@@ -88,9 +88,17 @@ This method will do the exact opposite and take a role that is local to the dire
 With this implementation, users will be able to log in and you are able to use the directory's roles in the site's custom Spring Security configuration (see next section).
 
 ## Registering a custom Spring Security configuration
-Custom security configurations are easy to register. Just put the configuration file into the site bundle, preferably into a directory that is not exposed via HTTP such as `/src/main/resources/security/security.xml`. The default configuration, available in the [Weblounge source tree](https://github.com/entwinemedia/weblounge/blob/master/modules/weblounge-security/src/main/resources/security/security.xml) will make for a good starting point.
+Custom security configurations are easy to register. Just put the configuration file into the site bundle, preferably into a directory that is not exposed via HTTP such as `/src/main/resources/security/security.xml` and 
+register it in the `site.xml` configuration file like this:
 
-Then start adding custom rules such as 
+```
+<security>
+  <configuration>file://${bundle.root}/security/security.xml</configuration>
+  ...
+</security>
+```
+
+The default configuration, available in the [Weblounge source tree](https://github.com/entwinemedia/weblounge/blob/master/modules/weblounge-security/src/main/resources/security/security.xml) will make for a good starting point. Then start adding custom rules such as 
 
     <!-- Protect the grades page to only allow teachers -->
     <sec:intercept-url pattern="^/grades.*" access="school:teacher"/>
