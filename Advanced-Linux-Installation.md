@@ -79,7 +79,7 @@ When Felix is started in interactive mode, [Gogo](http://felix.apache.org/site/a
 The `load` directory is used by the [Apache Felix File Install](http://felix.apache.org/site/apache-felix-file-install.html) services to indicate directories that should be watched for Java Archives to load into the OSGi container. By default, this is only the directory containing the sites at `/var/lib/weblounge/sites`.
 
 #### weblounge.conf
-This is the default configuration file when Weblounge is started as a service. It is read by the init script and can be overwritten by `/etc/sysconfig/weblounge`. Take a look at the [Service Configuration](#system-configuration) section to learn about its contents.
+This is the default configuration file when Weblounge is started as a service. It is read by the init script and can be overwritten by `/etc/sysconfig/weblounge`. Take a look at the [Service Configuration](#service-configuration) section to learn about its contents.
 
 #### motd
 Known from Linux systems, motd is used to specify a welcome message for the [Gogo Shell](http://felix.apache.org/site/apache-felix-gogo.html).
