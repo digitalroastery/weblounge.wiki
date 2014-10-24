@@ -135,7 +135,7 @@ Make sure all of them are actually listed as either Active or Resolved.
 
 ## Access
 
-Weblounge should now be serving requests at [http://localhost:8080](http://localhost:808).
+Weblounge should now be serving requests at [http://localhost:8080](http://localhost:8080).
 
 ## Stop
 
