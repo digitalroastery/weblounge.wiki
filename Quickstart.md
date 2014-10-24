@@ -46,7 +46,7 @@ ImageMagick is available to install in many ways, including but not limited to C
 
 In order to deliver preview images of web pages, mostly used in the Weblounge editor, [PhantomJS](http://phantomjs.org) is used as a headless browser, rendering the output on the server side first to HTML and then into an image.
 
-For some platforms, PhantomJS is available as a packaged install. However, there are [binary downloads](http://phantomjs.org/donwload.html) for most platforms and its manual installation is as simple as:
+For some platforms, PhantomJS is available as a packaged install. However, there are [binary downloads](http://phantomjs.org/download.html) for most platforms and its manual installation is as simple as:
 
     $> curl -O https://phantomjs.googlecode.com/files/phantomjs-1.9.1-linux-i686.tar.bz2
     $> tar xvf phantomjs-1.9.1-linux-i686.tar.bz2
