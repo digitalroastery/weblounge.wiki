@@ -15,7 +15,7 @@ Then the user `weblounge` is added. Make sure that the user has no password set 
 
 	$> useradd -g weblounge -d /opt/weblounge -s /sbin/nologin weblounge
 
-## <a id="directorylayout"></a>Directory layout
+## Directory layout
 ### /opt/weblounge
 
 This is the weblounge user's home directory and contains the read-only files and directories as well as symbolic links to the other relevant directories. Both the `bin` and `lib` directory contain what can be found in the weblounge home directory after following the [Quickstart Guide](Quickstart).
@@ -79,7 +79,7 @@ When Felix is started in interactive mode, [Gogo](http://felix.apache.org/site/a
 The `load` directory is used by the [Apache Felix File Install](http://felix.apache.org/site/apache-felix-file-install.html) services to indicate directories that should be watched for Java Archives to load into the OSGi container. By default, this is only the directory containing the sites at `/var/lib/weblounge/sites`.
 
 #### weblounge.conf
-This is the default configuration file when Weblounge is started as a service. It is read by the init script and can be overwritten by `/etc/sysconfig/weblounge`. Take a look at the [Service Configuration](#sysconfig) section to learn about its contents.
+This is the default configuration file when Weblounge is started as a service. It is read by the init script and can be overwritten by `/etc/sysconfig/weblounge`. Take a look at the [Service Configuration](#system-configuration) section to learn about its contents.
 
 #### motd
 Known from Linux systems, motd is used to specify a welcome message for the [Gogo Shell](http://felix.apache.org/site/apache-felix-gogo.html).
@@ -105,21 +105,21 @@ The same is true for precompiled Java Server Pages, which are stored in the `./j
 
 This is the location for the log files, both showing output from the Weblounge [init script](initscript) as well as continuous log output from the different Weblounge services. The log files will be rotated on a daily basis. Logging options such as the location of log files, log file rotation and the log levels can be configured at `/etc/weblounge/services/org.ops4j.pax.logging.properties`.
 
-## <a id="startscript"></a>Start script
-Even though Weblounge comes with a Bash script that can be used to start Weblounge, it is recommended to create one that supports both the more advanced and flexible directory layout described in section [Directory Layout](#directorylayout) as well as a non-interactive execution as a service. It is in charge of putting all the startup variables found in `etc/weblounge/weblounge.conf` or `/etc/sysconfig/weblounge` respectively, together and compiling them into a command line that is then passed to the Java Runtime.
+## Start script
+Even though Weblounge comes with a Bash script that can be used to start Weblounge, it is recommended to create one that supports both the more advanced and flexible directory layout described in section [Directory Layout](#directory-layout) as well as a non-interactive execution as a service. It is in charge of putting all the startup variables found in `etc/weblounge/weblounge.conf` or `/etc/sysconfig/weblounge` respectively, together and compiling them into a command line that is then passed to the Java Runtime.
 
 The complete script can be found [here](usr-sbin-weblounge).
 
-## <a id="initscript"></a>Init script
-A Linux service needs a script to take advantage of automated service startup using `chkconfig`. This [sample script](etc-init.d-weblounge) is starting Weblounge by using the [start script](#startscript)  at `/usr/sbin/weblounge` described above and taking into account configuration at `/etc/weblounge/weblounge.conf` and `/etc/sysconfig/weblounge`.
+## Init script
+A Linux service needs a script to take advantage of automated service startup using `chkconfig`. This [sample script](etc-init.d-weblounge) is starting Weblounge by using the [start script](#start-script)  at `/usr/sbin/weblounge` described above and taking into account configuration at `/etc/weblounge/weblounge.conf` and `/etc/sysconfig/weblounge`.
 
-## <a id="sysconfig"></a>Service Configuration
+## Service Configuration
 The service configuration is read by the init script and provides startup configuration values for Weblounge such as directories, memory settings and the like. 
 
 Below is a breakdown into the individual options. Note that if you followed the instructions on the directory layout, the default configuration should work just fine. The complete configuration can be found [here](etc-sysconfig-weblounge).
 
 #### User and Group
-The following settings specify the user and group that Weblounge will run as. Make sure to adjust ownerships of the [relevant directories](#directorylayout) accordingly.
+The following settings specify the user and group that Weblounge will run as. Make sure to adjust ownerships of the [relevant directories](#directory-layout) accordingly.
 	# What user should run Weblounge
 	WEBLOUNGE_USER="weblounge"
 
@@ -127,7 +127,7 @@ The following settings specify the user and group that Weblounge will run as. Ma
 	WEBLOUNGE_GROUP="weblounge"
 
 #### Directories
-This section defines the location of the directories as described [above](#directorylayout). If you have been following the instructions on the directory layout, there will be no need to change anything.
+This section defines the location of the directories as described [above](#directory-layout). If you have been following the instructions on the directory layout, there will be no need to change anything.
 
 	# Where Weblounge is located
 	WEBLOUNGE_HOME="/opt/weblounge"
