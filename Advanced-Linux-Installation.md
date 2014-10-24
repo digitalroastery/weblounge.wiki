@@ -103,7 +103,7 @@ The same is true for precompiled Java Server Pages, which are stored in the `./j
 
 ### /var/log/weblounge
 
-This is the location for the log files, both showing output from the Weblounge [init script](initscript) as well as continuous log output from the different Weblounge services. The log files will be rotated on a daily basis. Logging options such as the location of log files, log file rotation and the log levels can be configured at `/etc/weblounge/services/org.ops4j.pax.logging.properties`.
+This is the location for the log files, both showing output from the Weblounge [init script](#init-script) as well as continuous log output from the different Weblounge services. The log files will be rotated on a daily basis. Logging options such as the location of log files, log file rotation and the log levels can be configured at `/etc/weblounge/services/org.ops4j.pax.logging.properties`.
 
 ## Start script
 Even though Weblounge comes with a Bash script that can be used to start Weblounge, it is recommended to create one that supports both the more advanced and flexible directory layout described in section [Directory Layout](#directory-layout) as well as a non-interactive execution as a service. It is in charge of putting all the startup variables found in `etc/weblounge/weblounge.conf` or `/etc/sysconfig/weblounge` respectively, together and compiling them into a command line that is then passed to the Java Runtime.
