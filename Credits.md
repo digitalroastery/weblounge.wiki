@@ -17,7 +17,7 @@ Lukas is a software developer , working at [Entwine](http://www.entwinemedia.com
 #### Tobias Wunden
 Tobias is a software architect and developer, working at [Entwine](http://www.entwinemedia.com). He started the project in 2001 and since then has been the main project developer. Follow Tobias' activity on [Twitter](http://twitter.com/#!/twunden) or his [blog](http://www.anteportas.ch).
 
-### Emeritus Commiters
+### Emeritus Committers
 
 #### Daniel Steiner
 Daniel is a software architect and developer, working at [Zühlke](http://www.zuehlke.com), Switzerland. He contributed in a large number of key areas including request handling, caching and data structures.
